@@ -31,7 +31,7 @@ STATE_ROUTE = '''
 
 STATE_TEST = '''
   it("separates update state from ingest and admin access", async () => {
-    const stateUrl = "https://worker.example/personal/updates-state";
+    const stateUrl = "https://" + TEST_ENV.PRIMARY_HOST + "/personal/updates-state";
     for (const token of [TEST_ENV.INGEST_TOKEN, TEST_ENV.ADMIN_TOKEN, "wrong-token"]) {
       const rejected = await h.mf.dispatchFetch(stateUrl, { headers: { Authorization: "Bearer " + token } });
       expect(rejected.status).toBe(404);
@@ -68,7 +68,16 @@ def prepare(source, destination, config):
         shutil.copyfile(Path(__file__).with_name("sanitize-brief.ts"), work / "src" / "sanitize-brief.ts")
         entry = work / "src" / "index.ts"
         code = entry.read_text()
-        code = 'import { sanitizeBrief } from "./sanitize-brief";\n' + code
+        first = code.index("function escapeHtml(")
+        last = code.index("function isValidIngestPayload(")
+        rendering = code[first:last].replace("function renderBriefHtml(", "export function renderBriefHtml(", 1)
+        renderer = work / "src" / "report-html.ts"
+        renderer.write_text('import type { SanitizedBrief } from "./types";\n\n' + rendering)
+        code = (
+            'import { sanitizeBrief } from "./sanitize-brief";\n'
+            'import { renderBriefHtml } from "./report-html";\n'
+            + code[:first] + code[last:]
+        )
         code = substitute(code, '      if (parts[0] === "brief"', STATE_ROUTE + '\n      if (parts[0] === "brief"')
         code = substitute(code, '        if (parts[2] === "brief.json") {\n          return Response.json(brief,',
                           '        const safeBrief = await sanitizeBrief(brief, env.BRIEF_PSEUDONYM_KEY, env.BRIEF_PUBLIC_IDENTIFIERS);\n'
@@ -90,12 +99,21 @@ def prepare(source, destination, config):
         )
         alert_test = '  it("enforces /ingest auth and schema validation"'
         tests = substitute(tests, alert_test, STATE_TEST + "\n" + alert_test)
+        tests = (
+            'import { buildSanitizedBrief, computeDiff } from "./logic";\n'
+            'import { renderBriefHtml } from "./report-html";\n'
+            + tests
+        )
         test.write_text(substitute(
             tests,
             "expect(html).toContain(\"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\");",
             "expect(html).not.toContain(\"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\");"
             "\n    expect(briefText).not.toContain(\"<script>alert('xss')</script>\");"
-            "\n    expect(html).toContain(\"Structured JSON\");",
+            "\n    expect(html).toContain(\"Structured JSON\");"
+            "\n    const payload = makeIngestPayload();"
+            "\n    const direct = renderBriefHtml(buildSanitizedBrief(payload, computeDiff(null, payload), []));"
+            "\n    expect(direct).toContain(\"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\");"
+            "\n    expect(direct).not.toContain(\"<script>alert('xss')</script>\");",
         ))
         work.rename(destination)
 

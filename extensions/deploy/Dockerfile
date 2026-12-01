@@ -1,5 +1,4 @@
 FROM alpine:3.23 AS certificates
-RUN apk add --no-cache ca-certificates && update-ca-certificates
 
 FROM scratch AS hub
 ARG REVISION
@@ -16,6 +15,8 @@ FROM scratch AS agent
 ARG REVISION
 LABEL org.opencontainers.image.revision=$REVISION
 COPY --from=certificates /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=certificates /tmp /tmp
+COPY --chmod=0444 amdgpu.ids /usr/share/libdrm/amdgpu.ids
 COPY --chmod=0555 beszel-agent /beszel-agent
 COPY --chmod=0444 BUILD.json /BUILD.json
 VOLUME ["/var/lib/beszel-agent"]
