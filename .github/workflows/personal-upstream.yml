@@ -16,7 +16,8 @@ concurrency:
 jobs:
   sync:
     if: github.repository != 'henrygd/beszel' && github.repository != 'lyc8503/UptimeFlare'
-    runs-on: ubuntu-latest
+    # This runner matches the Ubuntu versions supported by the pinned Playwright browser.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
