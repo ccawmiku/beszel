@@ -1,0 +1,70 @@
+name: Beszel Personal upstream sync
+
+on:
+  schedule:
+    - cron: '23 6 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: personal-upstream-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'henrygd/beszel' && github.repository != 'lyc8503/UptimeFlare'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - name: Prepare isolated branch
+        id: prepare
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="personal/upstream-sync-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          code=0
+          python3 extensions/ci/sync-upstreams.py || code=$?
+          if [ "$code" = 0 ]; then
+            printf 'branch=%s\n' "$branch" >> "$GITHUB_OUTPUT"
+          elif [ "$code" != 3 ]; then
+            exit "$code"
+          fi
+      - name: Verify schema, API, apps and screenshots
+        if: steps.prepare.outputs.branch != ''
+        run: |
+          extensions/ci/verify.sh
+          extensions/ci/visual.sh
+          for platform in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 freebsd/amd64; do
+            extensions/deploy/build-binaries.sh "build/sync/$platform" "${platform%/*}" "${platform#*/}"
+          done
+          printf '\nSchema, API, migration, browser and selected cross-build checks passed.\n' >> upstream-sync-report.md
+      - name: Open draft sync PR
+        if: steps.prepare.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_BRANCH: ${{ steps.prepare.outputs.branch }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+          gh pr create --repo "$GITHUB_REPOSITORY" --head "$SYNC_BRANCH" --base "$BASE_BRANCH" \
+            --draft --title 'Sync stable monitoring upstreams' --body-file upstream-sync-report.md
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: upstream-sync-report
+          path: |
+            upstream-sync-report.md
+            extensions/visual/test-results

@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react"
 import { Trans } from "@lingui/react/macro"
 import { getPagePath } from "@nanostores/router"
 import { DialogDescription } from "@radix-ui/react-dialog"
@@ -31,9 +32,11 @@ import {
 import { isAdmin } from "@/lib/api"
 import { $systems } from "@/lib/stores"
 import { getHostDisplayValue, listen } from "@/lib/utils"
+import { personalEnabled, personalNavigation } from "./personal/modules"
 import { $router, basePath, navigate, prependBasePath } from "./router"
 
 export default memo(function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+	const { _ } = useLingui()
 	useEffect(() => {
 		const down = (e: KeyboardEvent) => {
 			if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
@@ -42,7 +45,7 @@ export default memo(function CommandPalette({ open, setOpen }: { open: boolean; 
 			}
 		}
 		return listen(document, "keydown", down)
-	}, [open, setOpen])
+	}, [open, setOpen, _])
 
 	return useMemo(() => {
 		const systems = $systems.get()
@@ -137,6 +140,23 @@ export default memo(function CommandPalette({ open, setOpen }: { open: boolean; 
 								<Trans>Page</Trans>
 							</CommandShortcut>
 						</CommandItem>
+						{personalNavigation
+							.filter(({ id }) => personalEnabled(id))
+							.map(({ route, icon: Icon, title }) => (
+								<CommandItem
+									key={route}
+									onSelect={() => {
+										navigate(getPagePath($router, route))
+										setOpen(false)
+									}}
+								>
+									<Icon className="me-2 size-4" />
+									<span>{_(title)}</span>
+									<CommandShortcut>
+										<Trans>Page</Trans>
+									</CommandShortcut>
+								</CommandItem>
+							))}
 						<CommandItem
 							onSelect={() => {
 								navigate(getPagePath($router, "settings", { name: "general" }))

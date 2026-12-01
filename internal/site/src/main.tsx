@@ -8,6 +8,7 @@ import { lazy, memo, Suspense, useEffect } from "react"
 import ReactDOM from "react-dom/client"
 import Navbar from "@/components/navbar.tsx"
 import { $router } from "@/components/router.tsx"
+import { personalNavigation } from "@/components/personal/modules"
 import Settings from "@/components/routes/settings/layout.tsx"
 import { ThemeProvider } from "@/components/theme-provider.tsx"
 import { Toaster } from "@/components/ui/toaster.tsx"
@@ -31,6 +32,7 @@ const Home = lazy(() => import("@/components/routes/home.tsx"))
 const Containers = lazy(() => import("@/components/routes/containers.tsx"))
 const Smart = lazy(() => import("@/components/routes/smart.tsx"))
 const Monitors = lazy(() => import("@/components/routes/monitors.tsx"))
+const PersonalMonitoring = lazy(() => import("@/components/personal/monitoring-page"))
 const SystemDetail = lazy(() => import("@/components/routes/system.tsx"))
 const CopyToClipboardDialog = lazy(() => import("@/components/copy-to-clipboard.tsx"))
 const ActiveAlerts = lazy(() => import("@/components/active-alerts.tsx").then((m) => ({ default: m.ActiveAlerts })))
@@ -86,6 +88,8 @@ const App = memo(() => {
 	} else if (page.route === "settings") {
 		return <Settings />
 	}
+	const personalPage = personalNavigation.find((entry) => entry.route === page.route)
+	if (personalPage) return <PersonalMonitoring key={personalPage.id} module={personalPage.id} />
 })
 
 const Layout = () => {

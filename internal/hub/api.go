@@ -25,6 +25,7 @@ import (
 	"github.com/henrygd/beszel/internal/hub/config"
 	"github.com/henrygd/beszel/internal/hub/systems"
 	"github.com/henrygd/beszel/internal/hub/utils"
+	"github.com/henrygd/beszel/internal/personal"
 )
 
 // UpdateInfo holds information about the latest update check
@@ -170,6 +171,7 @@ func isTrustedProxy(prefixes []netip.Prefix, remoteAddr string) bool {
 
 // registerApiRoutes registers custom API routes
 func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
+	personal.Register(se, requireAdminRole)
 	// auth protected routes
 	apiAuth := se.Router.Group("/api/beszel")
 	apiAuth.Bind(apis.RequireAuth())

@@ -1,0 +1,119 @@
+name: Beszel Personal CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["personal-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+      - run: extensions/ci/verify.sh
+      - run: extensions/ci/visual.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: personal-visual-${{ github.sha }}
+          path: extensions/visual/test-results
+      - name: Package Cloudflare Worker and migration tools
+        run: |
+          mkdir -p build/cloudflare
+          tar -czf "build/cloudflare/uptime-${GITHUB_SHA:0:12}.tar.gz" \
+            extensions/uptime/LICENSE extensions/uptime/init.sql extensions/uptime/tools extensions/uptime/assets \
+            extensions/uptime/worker/{dist,src,package.json,package-lock.json,tsconfig.json,wrangler.toml,tools} extensions/uptime/types
+          git archive --format=tar.gz --output="build/cloudflare/bridges-${GITHUB_SHA:0:12}.tar.gz" \
+            HEAD LICENSE extensions/updates extensions/tls extensions/traffic extensions/deploy docs/personal
+          (cd build/cloudflare && sha256sum *.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: personal-cloudflare-${{ github.sha }}
+          path: build/cloudflare
+
+  binaries:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, arch: amd64, variant: amd64 }
+          - { os: linux, arch: arm64, variant: arm64 }
+          - { os: linux, arch: arm, variant: armv7, goarm: '7' }
+          - { os: linux, arch: arm, variant: armv6, goarm: '6' }
+          - { os: darwin, arch: amd64, variant: amd64 }
+          - { os: darwin, arch: arm64, variant: arm64 }
+          - { os: freebsd, arch: amd64, variant: amd64 }
+          - { os: windows, arch: amd64, variant: amd64 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v6
+        if: matrix.os == 'windows'
+        with:
+          dotnet-version: '9.0.x'
+      - run: npm ci --prefix internal/site --no-audit && npm run build --prefix internal/site
+      - name: Build Hub and Agent
+        env:
+          GOARM: ${{ matrix.goarm }}
+        run: extensions/deploy/build-binaries.sh build/personal "${{ matrix.os }}" "${{ matrix.arch }}"
+      - name: Build and smoke test Linux containers
+        if: matrix.os == 'linux' && matrix.arch == 'amd64'
+        run: |
+          for component in hub agent; do
+            image="beszel-personal-$component:${GITHUB_SHA:0:12}"
+            docker build --target "$component" --build-arg "REVISION=$GITHUB_SHA" -f extensions/deploy/Dockerfile -t "$image" build/personal
+            docker run --rm --network none "$image" --version
+            docker save "$image" | gzip > "build/personal/$component-image.tar.gz"
+          done
+          docker build -t beszel-personal-tls:local extensions/tls
+          docker run --rm --network none beszel-personal-tls:local --help
+          (cd build/personal && sha256sum *-image.tar.gz >> SHA256SUMS)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: personal-${{ matrix.os }}-${{ matrix.variant }}-${{ github.sha }}
+          path: build/personal
+
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'personal-')
+    needs: [verify, binaries]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: personal-*
+          path: release
+      - name: Package artifacts individually
+        run: |
+          mkdir assets
+          for directory in release/*; do
+            name="${directory##*/}"
+            if [[ "$name" == personal-visual-* ]]; then continue; fi
+            tar -C "$directory" -czf "assets/$name.tar.gz" .
+          done
+          (cd assets && sha256sum *.tar.gz > SHA256SUMS)
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes

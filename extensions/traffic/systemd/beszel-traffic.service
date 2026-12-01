@@ -1,0 +1,29 @@
+[Unit]
+Description=Send VPS-Audit aggregates to Beszel Personal
+Wants=network-online.target
+After=network-online.target vless-audit.service
+
+[Service]
+Type=oneshot
+User=vless-audit
+Group=vless-audit
+EnvironmentFile=/etc/beszel-traffic.env
+LoadCredential=hub-token:/etc/beszel-traffic.token
+Environment=BESZEL_PERSONAL_TRAFFIC_TOKEN_FILE=%d/hub-token
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/beszel-personal/traffic/bridge.py sync --db /var/lib/vless-audit/audit.db --state /var/lib/beszel-traffic/live.json --collector-url http://127.0.0.1:18080
+StateDirectory=beszel-traffic
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadOnlyPaths=/var/lib/vless-audit
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=4min

@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react"
 import { getPagePath } from "@nanostores/router"
 import {
 	ContainerIcon,
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { isAdmin, isReadOnlyUser, logOut, pb } from "@/lib/api"
 import { cn, runOnce } from "@/lib/utils"
+import { personalEnabled, personalNavigation } from "./personal/modules"
 import { AddSystemDialog } from "./add-system"
 import { Logo } from "./logo"
 import { ModeToggle } from "./mode-toggle"
@@ -46,6 +48,8 @@ export default function Navbar() {
 	const [commandPaletteOpen, setCommandPaletteOpen] = useState(false)
 
 	const AdminLinks = AdminDropdownGroup()
+	const { _ } = useLingui()
+	const personalLinks = personalNavigation.filter(({ id }) => personalEnabled(id))
 
 	return (
 		<div className="flex items-center h-14 md:h-16 bg-card px-4 pe-3 sm:px-6 border border-border/60 bt-0 rounded-md my-4">
@@ -113,6 +117,12 @@ export default function Navbar() {
 								<NetworkIcon className="h-4 w-4 me-2.5" strokeWidth={1.5} />
 								<Trans>Network Monitors</Trans>
 							</DropdownMenuItem>
+							{personalLinks.map(({ route, icon: Icon, title }) => (
+								<DropdownMenuItem key={route} onSelect={() => navigate(getPagePath($router, route))}>
+									<Icon className="h-4 w-4 me-2.5" strokeWidth={1.5} />
+									{_(title)}
+								</DropdownMenuItem>
+							))}
 							<DropdownMenuItem
 								onClick={() => navigate(getPagePath($router, "settings", { name: "general" }))}
 								className="flex items-center"
@@ -199,6 +209,20 @@ export default function Navbar() {
 						<Trans>Network Monitors</Trans>
 					</TooltipContent>
 				</Tooltip>
+				{personalLinks.map(({ route, icon: Icon, title }) => (
+					<Tooltip key={route}>
+						<TooltipTrigger asChild>
+							<Link
+								href={getPagePath($router, route)}
+								className={buttonVariants({ variant: "ghost", size: "icon" })}
+								aria-label={_(title)}
+							>
+								<Icon className="size-[1.2rem]" strokeWidth={1.5} />
+							</Link>
+						</TooltipTrigger>
+						<TooltipContent>{_(title)}</TooltipContent>
+					</Tooltip>
+				))}
 				<ModeToggle />
 				<Tooltip>
 					<TooltipTrigger asChild>

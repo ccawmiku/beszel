@@ -1,0 +1,23 @@
+{
+  "name": "uptimeworker",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --test-scheduled --persist-to ../.wrangler/state",
+    "start": "wrangler dev",
+    "check": "tsc --noEmit",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250410.0",
+    "esbuild": "0.27.0",
+    "typescript": "^5.0.4",
+    "wrangler": "^4.54.0"
+  },
+  "dependencies": {
+    "p-limit": "^7.2.0",
+    "zod": "4.6.7"
+  }
+}
