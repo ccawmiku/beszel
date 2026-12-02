@@ -172,6 +172,7 @@ export function hubRequest(env: Env, path: string, options?: RequestInit): Promi
   const url = base.href.replace(/\/$/, '') + '/api/personal/v1/uptime/' + path
   const requestHeaders = new Headers(options?.headers)
   requestHeaders.set('Authorization', 'Bearer ' + env.BESZEL_UPTIME_TOKEN)
+  requestHeaders.set('User-Agent', 'Beszel-Personal-Uptime/1.0')
   return fetch(url, { ...options, headers: requestHeaders, signal: AbortSignal.timeout(5000), redirect: 'error' })
 }
 

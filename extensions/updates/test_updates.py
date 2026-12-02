@@ -105,6 +105,22 @@ class UpdateBridgeTest(unittest.TestCase):
         self.assertIsNone(coverage["details"]["normalUpdateCount"])
         self.assertEqual(coverage["status"], "unavailable")
 
+    def test_collector_can_repeat_security_update_in_the_regular_package_list(self):
+        data = sample()
+        system = data["systems"][0]
+        system["packages"]["security_known"] = False
+        system["containers"][0]["status"] = "exited"
+        raw = {system["system_id"]: {"packages": [
+            {"name": "openssl", "available": "3.2.1", "current": "3.2.0"},
+            {"name": "local-package", "available": "2.0", "current": "1.0"},
+        ]}}
+        rows = from_snapshot(data, raw_packages=raw)
+        packages = {row["label"]: row["status"] for row in rows if row["details"]["kind"] == "package"}
+        self.assertEqual(packages, {"openssl": "critical", "local-package": "warning"})
+        container = next(row for row in rows if row["details"]["kind"] == "container")
+        self.assertEqual(container["status"], "critical")
+        self.assertEqual(container["details"]["status"], "exited")
+
     def test_outbox_retry_and_removal_after_interrupted_check(self):
         with TemporaryDirectory() as tmp, closing(connect(Path(tmp) / "queue.sqlite3")) as db:
             original = from_snapshot(sample())

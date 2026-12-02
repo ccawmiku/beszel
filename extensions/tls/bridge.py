@@ -247,7 +247,7 @@ def token(name):
 
 
 def request(url, secret, payload=None):
-    headers = {"Authorization": f"Bearer {secret}", "Accept": "application/json"}
+    headers = {"Authorization": f"Bearer {secret}", "Accept": "application/json", "User-Agent": "Beszel-Personal-TLS/1.0"}
     if payload is not None:
         headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())

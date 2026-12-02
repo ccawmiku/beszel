@@ -33,14 +33,14 @@ def select(data, names):
     return {name: data[name] for name in names if name in data}
 
 
-def row(kind, name, scope, at, status, *, system_id=None, **details):
+def row(kind, name, scope, at, observation_status, *, system_id=None, **details):
     if not isinstance(name, str) or not name.strip():
         raise ValueError(f"{kind} name must be a non-empty string")
     result = {
         "key": series(kind, scope, name),
         "label": name[:180],
         "observedAt": at,
-        "status": status,
+        "status": observation_status,
         "details": {"kind": kind, **details},
     }
     if system_id:
@@ -140,7 +140,9 @@ def from_snapshot(snapshot, state=None, raw_packages=None, system_map=None):
         ))
 
         if package_status == "reported":
-            for item in object_list(package, "security_updates"):
+            security_updates = object_list(package, "security_updates")
+            security_names = {item["name"] for item in security_updates}
+            for item in security_updates:
                 observations.append(row(
                     "package", item["name"], system_id, at, "critical", **metadata, **package_metadata,
                     **alerts(item["name"], f'pkg:{alias}:{item["name"]}:{item["available"]}'), currentVersion=item.get("installed"),
@@ -150,7 +152,8 @@ def from_snapshot(snapshot, state=None, raw_packages=None, system_map=None):
             if raw_packages is not None and source_id in raw_packages:
                 regular = {}
                 for item in object_list(raw_packages[source_id], "packages"):
-                    if item.get("name") and item.get("available") and not (item.get("security") and package.get("security_known")):
+                    if (item.get("name") and item.get("available") and item["name"] not in security_names
+                            and not (item.get("security") and package.get("security_known"))):
                         regular[item["name"]] = item
                 for name, item in regular.items():
                     observations.append(row(

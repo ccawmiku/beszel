@@ -38,7 +38,7 @@ def normalize_url(value, loopback_only=False):
 
 
 def request_json(url, data=None, token=None):
-    headers = {"Accept": "application/json"}
+    headers = {"Accept": "application/json", "User-Agent": "Beszel-Personal-Traffic/1.0"}
     if data is not None:
         headers["Content-Type"] = "application/json"
     if token is not None:
