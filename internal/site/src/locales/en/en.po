@@ -13,6 +13,14 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/personal/uptime-config.tsx
+msgid "(data expired)"
+msgstr "(data expired)"
+
+#: src/components/personal/traffic-details.tsx
+msgid "(partial)"
+msgstr "(partial)"
+
 #. placeholder {0}: newVersion.v
 #: src/components/footer-repo-link.tsx
 msgctxt "New version available"
@@ -92,6 +100,7 @@ msgstr "{totalCount, plural, one {# service} other {# services}}"
 msgid "{value, plural, one {# day} other {# days}}"
 msgstr "{value, plural, one {# day} other {# days}}"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/lib/utils.ts
 msgid "1 hour"
 msgstr "1 hour"
@@ -118,10 +127,12 @@ msgstr "12 hours"
 msgid "15 min"
 msgstr "15 min"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/lib/utils.ts
 msgid "24 hours"
 msgstr "24 hours"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/lib/utils.ts
 msgid "30 days"
 msgstr "30 days"
@@ -130,6 +141,14 @@ msgstr "30 days"
 #: src/components/routes/system/charts/load-average-chart.tsx
 msgid "5 min"
 msgstr "5 min"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "7 days"
+msgstr "7 days"
+
+#: src/components/personal/uptime-config.tsx
+msgid "A newer revision exists. Reopen configuration to load it."
+msgstr "A newer revision exists. Reopen configuration to load it."
 
 #. Table column
 #: src/components/routes/settings/quiet-hours.tsx
@@ -205,17 +224,29 @@ msgstr "After setting the environment variables, restart your Beszel hub for cha
 msgid "Agent"
 msgstr "Agent"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Agent checks"
+msgstr "Agent checks"
+
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/layout.tsx
 msgid "Alert History"
 msgstr "Alert History"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Alert status"
+msgstr "Alert status"
+
 #: src/components/alerts/alert-button.tsx
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/system-actions-button.tsx
 msgid "Alerts"
 msgstr "Alerts"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "All"
+msgstr "All"
 
 #: src/components/command-palette.tsx
 #: src/components/containers-table/containers-table.tsx
@@ -227,6 +258,7 @@ msgstr "All Containers"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/home.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -247,13 +279,13 @@ msgstr "Are you sure?"
 msgid "Automatic copy requires a secure context."
 msgstr "Automatic copy requires a secure context."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Available"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Available"
 
@@ -404,6 +436,7 @@ msgid "Can stop"
 msgstr "Can stop"
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/personal/uptime-config.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/system-actions-button.tsx
@@ -418,6 +451,10 @@ msgstr "Capabilities"
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Capacity"
 msgstr "Capacity"
+
+#: src/components/personal/traffic-details.tsx
+msgid "Category"
+msgstr "Category"
 
 #: src/components/routes/settings/config-yaml.tsx
 msgid "Caution - potential data loss"
@@ -513,6 +550,10 @@ msgstr "Clear"
 msgid "Clear all"
 msgstr "Clear all"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Clear domain filter"
+msgstr "Clear domain filter"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Clear matches"
 msgstr "Clear matches"
@@ -537,6 +578,11 @@ msgstr "Click on a system to view more information."
 msgid "Click to copy"
 msgstr "Click to copy"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+msgid "Collectors"
+msgstr "Collectors"
+
 #: src/components/login/forgot-pass-form.tsx
 #: src/components/login/forgot-pass-form.tsx
 msgid "Command line instructions"
@@ -549,6 +595,15 @@ msgstr "Compare with other systems"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Compare with other targets"
 msgstr "Compare with other targets"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Components"
+msgstr "Components"
+
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+msgid "Configuration"
+msgstr "Configuration"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "Configure how you receive alert notifications."
@@ -571,6 +626,10 @@ msgstr "Conflicts"
 msgid "Connection is down"
 msgstr "Connection is down"
 
+#: src/components/personal/traffic-details.tsx
+msgid "Connections"
+msgstr "Connections"
+
 #: src/lib/alerts.ts
 msgid "Container"
 msgstr "Container"
@@ -579,6 +638,7 @@ msgstr "Container"
 msgid "Container Health"
 msgstr "Container Health"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/system.tsx
 msgid "Containers"
 msgstr "Containers"
@@ -662,6 +722,12 @@ msgctxt "Core system metrics"
 msgid "Core"
 msgstr "Core"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Country"
+msgstr "Country"
+
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -712,6 +778,10 @@ msgstr "Create account"
 msgid "Created"
 msgstr "Created"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Critical"
+msgstr "Critical"
+
 #: src/components/routes/settings/general.tsx
 msgid "Critical (%)"
 msgstr "Critical (%)"
@@ -752,6 +822,10 @@ msgstr "Current"
 msgid "Current state"
 msgstr "Current state"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Current version"
+msgstr "Current version"
+
 #. Power Cycles
 #: src/components/routes/system/smart-table.tsx
 msgid "Cycles"
@@ -761,6 +835,10 @@ msgstr "Cycles"
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Daily"
 msgstr "Daily"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Data expired"
+msgstr "Data expired"
 
 #: src/components/routes/system/info-bar.tsx
 msgctxt "Default system layout option"
@@ -782,6 +860,10 @@ msgstr "Delete"
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Delete fingerprint"
 msgstr "Delete fingerprint"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Dependabot"
+msgstr "Dependabot"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Description"
@@ -849,6 +931,10 @@ msgstr "Docker Network I/O"
 msgid "Documentation"
 msgstr "Documentation"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Domains"
+msgstr "Domains"
+
 #. Context: System is down
 #: src/components/alerts-history-columns.tsx
 #: src/components/routes/system/info-bar.tsx
@@ -864,6 +950,14 @@ msgstr "Down ({downSystemsLength})"
 #: src/components/routes/system/network-sheet.tsx
 msgid "Download"
 msgstr "Download"
+
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Download (bytes)"
+msgstr "Download (bytes)"
 
 #: src/components/alerts-history-columns.tsx
 msgid "Duration"
@@ -923,6 +1017,10 @@ msgstr "Enter email address to reset password"
 #: src/components/routes/settings/notifications.tsx
 msgid "Enter email address..."
 msgstr "Enter email address..."
+
+#: src/components/personal/uptime-config.tsx
+msgid "Enter valid JSON."
+msgstr "Enter valid JSON."
 
 #: src/components/login/otp-forms.tsx
 msgid "Enter your one-time password."
@@ -1017,14 +1115,32 @@ msgstr "Failed to authenticate"
 msgid "Failed to delete monitors."
 msgstr "Failed to delete monitors."
 
+#: src/components/personal/uptime-config.tsx
+msgid "Failed to load configuration."
+msgstr "Failed to load configuration."
+
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Failed to load logs."
 msgstr "Failed to load logs."
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Failed to load monitoring data."
+msgstr "Failed to load monitoring data."
+
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Failed to load package updates"
 msgstr "Failed to load package updates"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Failed to load traffic totals."
+msgstr "Failed to load traffic totals."
+
+#: src/components/personal/uptime-config.tsx
+msgid "Failed to publish configuration. Check the fields and try again."
+msgstr "Failed to publish configuration. Check the fields and try again."
 
 #: src/components/routes/settings/layout.tsx
 #: src/components/routes/settings/notifications.tsx
@@ -1059,6 +1175,7 @@ msgstr "Fans"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
 #: src/components/routes/system/package-updates-table.tsx
@@ -1166,6 +1283,10 @@ msgstr "Hide timestamps"
 msgid "Hide token"
 msgstr "Hide token"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "History"
+msgstr "History"
+
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgctxt "Button to copy install command"
@@ -1227,6 +1348,11 @@ msgstr "Image update available"
 msgid "Inactive"
 msgstr "Inactive"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+msgid "Incidents"
+msgstr "Incidents"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -1244,6 +1370,23 @@ msgstr "Invalid email address."
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Language"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Last checked"
+msgstr "Last checked"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Last synchronization"
+msgstr "Last synchronization"
+
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+msgid "Latency (ms)"
+msgstr "Latency (ms)"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Latest version"
+msgstr "Latest version"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1287,10 +1430,19 @@ msgstr "Load Avg"
 msgid "Load state"
 msgstr "Load state"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Loading"
+msgstr "Loading"
+
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Loading..."
 msgstr "Loading..."
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Location"
+msgstr "Location"
 
 #: src/components/navbar.tsx
 #: src/components/navbar.tsx
@@ -1331,6 +1483,10 @@ msgstr "Loss 1h"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Main PID"
 msgstr "Main PID"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Maintenance"
+msgstr "Maintenance"
 
 #. Package version
 #: src/components/routes/system/package-updates-table.tsx
@@ -1403,6 +1559,14 @@ msgstr "Model"
 msgid "Monitor"
 msgstr "Monitor"
 
+#: src/components/personal/uptime-config.tsx
+msgid "Monitor configuration (JSON)"
+msgstr "Monitor configuration (JSON)"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Monitors"
+msgstr "Monitors"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Monitors created"
 msgstr "Monitors created"
@@ -1411,9 +1575,15 @@ msgstr "Monitors created"
 msgid "Mountpoint"
 msgstr "Mountpoint"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Muted"
+msgstr "Muted"
+
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Name"
@@ -1463,6 +1633,12 @@ msgstr "Network traffic of public interfaces"
 msgid "Network unit"
 msgstr "Network unit"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Next page"
+msgstr "Next page"
+
+#: src/components/personal/monitoring-page.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1476,6 +1652,12 @@ msgstr "No detail data for this pool."
 #: src/components/systemd-table/systemd-table.tsx
 msgid "No logs found."
 msgstr "No logs found."
+
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "No monitoring data."
+msgstr "No monitoring data."
 
 #: src/components/command-palette.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1511,6 +1693,14 @@ msgstr "No targets found."
 msgid "None"
 msgstr "None"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Normal"
+msgstr "Normal"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Not collected"
+msgstr "Not collected"
+
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
 #: src/components/routes/settings/notifications.tsx
@@ -1524,6 +1714,10 @@ msgstr "Notifications may include recent container log excerpts."
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
 msgstr "OAuth 2 / OIDC support"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Offline"
+msgstr "Offline"
 
 #: src/components/routes/settings/config-yaml.tsx
 msgid "On each restart, systems in the database will be updated to match the systems defined in the file."
@@ -1589,14 +1783,27 @@ msgstr "Overwrite existing alerts"
 msgid "Package"
 msgstr "Package"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Package coverage"
+msgstr "Package coverage"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Package groups"
+msgstr "Package groups"
+
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package Updates"
 msgstr "Package Updates"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Packages"
+msgstr "Packages"
 
 #: src/components/routes/system/charts/monitors-charts.tsx
 msgid "Packet loss (%)"
 msgstr "Packet loss (%)"
 
+#: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
 #: src/components/command-palette.tsx
@@ -1609,6 +1816,11 @@ msgstr "Page"
 #: src/components/ui/data-table-pagination.tsx
 msgid "Page {0} of {1}"
 msgstr "Page {0} of {1}"
+
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Page {page}"
+msgstr "Page {page}"
 
 #: src/components/command-palette.tsx
 msgid "Pages / Settings"
@@ -1649,6 +1861,7 @@ msgstr "Patch"
 msgid "Pause"
 msgstr "Pause"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "Paused"
@@ -1755,6 +1968,19 @@ msgstr "Precise utilization at the recorded time"
 msgid "Preferred Language"
 msgstr "Preferred Language"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Previous page"
+msgstr "Previous page"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Probe"
+msgstr "Probe"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Probes"
+msgstr "Probes"
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Process started"
 msgstr "Process started"
@@ -1765,6 +1991,10 @@ msgstr "Process started"
 msgid "Protocol"
 msgstr "Protocol"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Public checks"
+msgstr "Public checks"
+
 #: src/components/routes/settings/tokens-fingerprints.tsx
 msgid "Public key"
 msgstr "Public key"
@@ -1773,6 +2003,14 @@ msgstr "Public key"
 #: src/components/add-system.tsx
 msgid "Public Key"
 msgstr "Public Key"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Publish configuration"
+msgstr "Publish configuration"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Published revision"
+msgstr "Published revision"
 
 #: src/components/routes/system/disk-io-sheet.tsx
 msgctxt "Disk I/O average queue depth"
@@ -1783,6 +2021,10 @@ msgstr "Queue Depth"
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Quiet Hours"
 msgstr "Quiet Hours"
+
+#: src/components/personal/traffic-details.tsx
+msgid "Range totals"
+msgstr "Range totals"
 
 #: src/components/routes/system/raw-capacity-label.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -1817,6 +2059,7 @@ msgstr "Received"
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1883,6 +2126,15 @@ msgstr "Reveal token"
 msgid "Revision"
 msgstr "Revision"
 
+#: src/components/personal/uptime-config.tsx
+#: src/components/personal/uptime-config.tsx
+msgid "Roll back"
+msgstr "Roll back"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Roll back configuration?"
+msgstr "Roll back configuration?"
+
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -1944,6 +2196,7 @@ msgid "Schedule quiet hours where notifications will not be sent."
 msgstr "Schedule quiet hours where notifications will not be sent."
 
 #: src/components/navbar.tsx
+#: src/components/personal/monitoring-page.tsx
 msgid "Search"
 msgstr "Search"
 
@@ -1969,6 +2222,10 @@ msgstr "Seconds between pings (default: 60)"
 msgid "Security"
 msgstr "Security"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Security risk"
+msgstr "Security risk"
+
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Security: {securityCount}"
 msgstr "Security: {securityCount}"
@@ -1980,6 +2237,10 @@ msgstr "See <0>notification settings</0> to configure how you receive alerts."
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Select {foo}"
 msgstr "Select {foo}"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Select a prior revision"
+msgstr "Select a prior revision"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Select a system"
@@ -2056,6 +2317,11 @@ msgstr "Settings"
 msgid "Settings saved"
 msgstr "Settings saved"
 
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Share"
+msgstr "Share"
+
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
 msgid "Show timestamps"
@@ -2073,10 +2339,22 @@ msgstr "Signal strength of connected Wi-Fi interfaces"
 msgid "SMTP settings"
 msgstr "SMTP settings"
 
+#: src/components/personal/modules.ts
+msgid "Software Updates"
+msgstr "Software Updates"
+
+#: src/components/personal/traffic-details.tsx
+msgid "Some byte counts unavailable"
+msgstr "Some byte counts unavailable"
+
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Sort By"
 msgstr "Sort By"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Sources"
+msgstr "Sources"
 
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2092,6 +2370,7 @@ msgid "State"
 msgstr "State"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systems-table/systems-table.tsx
@@ -2102,6 +2381,10 @@ msgstr "Status"
 #: src/components/systemd-table/systemd-table-columns.tsx
 msgid "Sub State"
 msgstr "Sub State"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Subdomains"
+msgstr "Subdomains"
 
 #: src/components/routes/system/charts/memory-charts.tsx
 msgid "Swap space used by the system"
@@ -2121,6 +2404,8 @@ msgstr "Switch theme"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2166,6 +2451,7 @@ msgstr "Tabs"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/personal/monitoring-page.tsx
 msgid "Target"
 msgstr "Target"
 
@@ -2213,6 +2499,10 @@ msgstr "Test notification sent"
 msgid "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
 msgstr "The overall status is <0>ok</0> when all systems are up, <1>warn</1> when alerts are triggered, and <2>error</2> when any system is down."
 
+#: src/components/personal/uptime-config.tsx
+msgid "The Worker keeps probing with its last valid configuration until it applies a new revision."
+msgstr "The Worker keeps probing with its last valid configuration until it applies a new revision."
+
 #: src/components/login/forgot-pass-form.tsx
 msgid "Then log into the backend and reset your user account password in the users table."
 msgstr "Then log into the backend and reset your user account password in the users table."
@@ -2220,6 +2510,10 @@ msgstr "Then log into the backend and reset your user account password in the us
 #: src/components/system-actions-button.tsx
 msgid "This action cannot be undone. This will permanently delete all current records for {name} from the database."
 msgstr "This action cannot be undone. This will permanently delete all current records for {name} from the database."
+
+#: src/components/personal/uptime-config.tsx
+msgid "This publishes the selected configuration as a new revision."
+msgstr "This publishes the selected configuration as a new revision."
 
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
@@ -2237,6 +2531,14 @@ msgstr "Throughput of storage pool {displayName}"
 #: src/components/routes/settings/general.tsx
 msgid "Time format"
 msgstr "Time format"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Time range"
+msgstr "Time range"
+
+#: src/components/personal/modules.ts
+msgid "TLS Monitoring"
+msgstr "TLS Monitoring"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2279,6 +2581,11 @@ msgstr "Too many login attempts"
 msgid "Total"
 msgstr "Total"
 
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Total bytes"
+msgstr "Total bytes"
+
 #: src/components/routes/system/network-sheet.tsx
 msgid "Total data received for each interface"
 msgstr "Total data received for each interface"
@@ -2298,6 +2605,10 @@ msgstr "Total time spent on read/write (can exceed 100%)"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Total: {0}"
 msgstr "Total: {0}"
+
+#: src/components/personal/modules.ts
+msgid "Traffic Audit"
+msgstr "Traffic Audit"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
@@ -2375,6 +2686,7 @@ msgstr "Triggers when status switches between up and down"
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "Triggers when usage of any disk exceeds a threshold"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/system/smart-table.tsx
@@ -2385,6 +2697,14 @@ msgstr "Type"
 #: src/lib/alerts.ts
 msgid "Unhealthy"
 msgstr "Unhealthy"
+
+#: src/components/personal/traffic-details.tsx
+msgid "Unidentified traffic"
+msgstr "Unidentified traffic"
+
+#: src/components/personal/traffic-details.tsx
+msgid "Unique sources"
+msgstr "Unique sources"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Unit file"
@@ -2402,6 +2722,8 @@ msgid "Universal token"
 msgstr "Universal token"
 
 #. Context: Battery state
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 #: src/lib/i18n.ts
@@ -2432,6 +2754,10 @@ msgstr "Up to date"
 msgid "Update"
 msgstr "Update"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Update type"
+msgstr "Update type"
+
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
@@ -2454,10 +2780,30 @@ msgstr "Updates"
 msgid "Upload"
 msgstr "Upload"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
+msgid "Upload (bytes)"
+msgstr "Upload (bytes)"
+
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "Uptime"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Uptime (90 days, %)"
+msgstr "Uptime (90 days, %)"
+
+#: src/components/personal/uptime-config.tsx
+msgid "Uptime configuration"
+msgstr "Uptime configuration"
+
+#: src/components/personal/modules.ts
+msgid "Uptime Monitoring"
+msgstr "Uptime Monitoring"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2476,6 +2822,10 @@ msgstr "Usage of storage pool {displayName}"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Use for self-signed certificates."
 msgstr "Use for self-signed certificates."
+
+#: src/components/personal/uptime-config.tsx
+msgid "Use Worker secret references for credentials. Keep the secret values in Cloudflare."
+msgstr "Use Worker secret references for credentials. Keep the secret values in Cloudflare."
 
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
@@ -2541,6 +2891,10 @@ msgstr "Want to help improve our translations? Check <0>Crowdin</0> for details.
 msgid "Wants"
 msgstr "Wants"
 
+#: src/components/personal/monitoring-page.tsx
+msgid "Warning"
+msgstr "Warning"
+
 #: src/components/routes/settings/general.tsx
 msgid "Warning (%)"
 msgstr "Warning (%)"
@@ -2571,6 +2925,10 @@ msgctxt "Button to copy install command"
 msgid "Windows command"
 msgstr "Windows command"
 
+#: src/components/personal/uptime-config.tsx
+msgid "Worker revision"
+msgstr "Worker revision"
+
 #. Disk write
 #. Disk write
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2594,6 +2952,7 @@ msgstr "YAML Config"
 msgid "YAML Configuration"
 msgstr "YAML Configuration"
 
+#: src/components/personal/monitoring-page.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx

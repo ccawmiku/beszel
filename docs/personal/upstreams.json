@@ -1,0 +1,12 @@
+{
+  "beszel": {
+    "repository": "henrygd/beszel",
+    "version": "v0.21.2",
+    "commit": "c97759f0ca4badc824ab0ff43f1571cc3c8f3a72"
+  },
+  "uptimeflare": {
+    "repository": "lyc8503/UptimeFlare",
+    "version": null,
+    "commit": "8035521268a54222959eaf720c82f530e755b6bb"
+  }
+}

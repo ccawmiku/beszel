@@ -72,3 +72,7 @@ Support requests and general discussion can be posted on [GitHub discussions](ht
 ## License
 
 Beszel is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+
+## Beszel Personal
+
+个人监控扩展的架构、构建、配置、迁移及故障排查见 [Beszel Personal 部署文档](docs/personal/README.md)。
