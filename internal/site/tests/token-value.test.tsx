@@ -1,7 +1,7 @@
-import { describe, expect, mock, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 import { renderToStaticMarkup } from "react-dom/server"
 
-mock.module("@lingui/core/macro", () => ({ t: (strings: TemplateStringsArray) => strings[0] }))
+import "./mock-lingui"
 
 const { TokenValue } = await import("../src/components/token-value")
 const token = "dummy-agent-token-not-a-real-credential"

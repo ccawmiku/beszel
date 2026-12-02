@@ -1,0 +1,23 @@
+services:
+  hub:
+    image: ${BESZEL_PERSONAL_HUB_IMAGE:-beszel-personal-hub:local}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./beszel_data:/beszel_data
+    env_file:
+      - path: ./hub.env
+        required: false
+
+  agent:
+    image: ${BESZEL_PERSONAL_AGENT_IMAGE:-beszel-personal-agent:local}
+    network_mode: host
+    restart: unless-stopped
+    profiles: ["agent"]
+    volumes:
+      - ./agent_data:/var/lib/beszel-agent
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    env_file:
+      - path: ./agent.env
+        required: false

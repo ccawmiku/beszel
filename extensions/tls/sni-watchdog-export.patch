@@ -1,0 +1,77 @@
+diff --git a/worker/src/index.ts b/worker/src/index.ts
+index 571f045..9745583 100644
+--- a/worker/src/index.ts
++++ b/worker/src/index.ts
+@@ -51,11 +51,32 @@ async function runChecks(env: Env, nodes: Snapshot[], scheduledAt: number | null
+   return updated;
+ }
+
++async function exportAllowed(auth: string | null, env: Env): Promise<boolean> {
++  const secret = "BESZEL_EXPORT_TOKEN" in env ? env.BESZEL_EXPORT_TOKEN : undefined;
++  const supplied = auth?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];
++  if (!supplied || typeof secret !== "string" || !/^[0-9a-f]{64}$/.test(secret)) return false;
++  const encoder = new TextEncoder();
++  const [expected, actual] = await Promise.all(
++    [secret, supplied].map((value) => crypto.subtle.digest("SHA-256", encoder.encode(value))),
++  );
++  return crypto.subtle.timingSafeEqual(expected, actual);
++}
++
+ async function router(request: Request, env: Env): Promise<Response> {
+   const url = new URL(request.url);
+   if (url.hostname !== env.PRIMARY_HOST) return problem("入口无效", 421);
+   const path = url.pathname;
+   const method = request.method;
++  if (path === "/api/beszel/v1/snapshot") {
++    if (method !== "GET") return problem("Method not allowed", 405);
++    if (!await exportAllowed(request.headers.get("authorization"), env)) return problem("Export access denied", 401);
++    const ids = await env.REGISTRY.getByName("platform").list() ?? [];
++    const snapshots = await Promise.all(ids.map((id) => nodeFor(env, id).view()));
++    const nodes = snapshots.flatMap((state) => state ? [{
++      ...viewNode(state), enabledAt: state.enabledAt, events: state.events, incidents: state.incidents,
++    }] : []);
++    return json({ version: 1, at: Date.now(), nodes });
++  }
+   if (path === "/api/agent/targets" && method === "GET") {
+     const id = nodeId(url.searchParams.get("node"));
+     if (!await agentAllowed(request.headers.get("authorization"), id, env.AGENT_TOKEN_ROOT)) return problem("探针鉴权失败", 401);
+diff --git a/worker/test/routes.test.ts b/worker/test/routes.test.ts
+index d2ba915..01cb699 100644
+--- a/worker/test/routes.test.ts
++++ b/worker/test/routes.test.ts
+@@ -56,6 +56,35 @@ describe("Worker routing, host checks, and static assets", () => {
+   });
+ });
+
++describe("Beszel machine export", () => {
++  it("fails closed without a dedicated secret and grants read-only export access", async () => {
++    const secret = "a".repeat(64);
++    const origin = `https://${env.PRIMARY_HOST}`;
++    const url = origin + "/api/beszel/v1/snapshot";
++    const bearer = { authorization: "Bearer " + secret };
++    const exportEnv = { ...env, BESZEL_EXPORT_TOKEN: secret };
++
++    expect((await app.fetch(new Request(url, { headers: bearer }), env)).status).toBe(401);
++    expect((await app.fetch(new Request(url), exportEnv)).status).toBe(401);
++    expect((await app.fetch(new Request(url, { method: "POST", headers: bearer }), exportEnv)).status).toBe(405);
++    expect((await app.fetch(new Request(origin + "/api/admin/snapshot", { headers: bearer }), exportEnv)).status).toBe(401);
++
++    const cfg = makeConfig({ id: "export-node" });
++    await env.WATCHDOG_KV.put("initial-config", JSON.stringify([cfg]));
++    const empty = await app.fetch(new Request(url, { headers: bearer }), exportEnv);
++    expect(await empty.json()).toMatchObject({ version: 1, nodes: [] });
++    expect(await env.REGISTRY.getByName("platform").list()).toBeNull();
++
++    await allNodes(env);
++    const result = await app.fetch(new Request(url, { headers: bearer }), exportEnv);
++    expect(result.status).toBe(200);
++    expect(result.headers.get("cache-control")).toContain("no-store");
++    expect(await result.json()).toMatchObject({
++      version: 1, nodes: [{ config: cfg, report: null, targets: [], events: [], offline: false }],
++    });
++  });
++});
++
+ describe("Cold start from WATCHDOG_KV initial-config", () => {
+   it("seeds WatchdogNode and WatchdogRegistry from KV on first allNodes() call without overwriting existing nodes", async () => {
+     const seedA = makeConfig({ id: "kv-seed-a", name: "KV 节点 A", primary: "seed-a.example.org", backups: [] });

@@ -7,6 +7,7 @@ import (
 
 	"github.com/henrygd/beszel"
 	"github.com/henrygd/beszel/internal/hub/utils"
+	"github.com/henrygd/beszel/internal/personal"
 )
 
 // PublicAppInfo defines the structure of the public app information that will be injected into the HTML
@@ -14,7 +15,8 @@ type PublicAppInfo struct {
 	BASE_PATH           string
 	HUB_VERSION         string
 	HUB_URL             string
-	OAUTH_DISABLE_POPUP bool `json:",omitzero"`
+	PERSONAL_MODULES    []string `json:",omitempty"`
+	OAUTH_DISABLE_POPUP bool     `json:",omitzero"`
 	// AUTO_LOGIN is true when AUTO_LOGIN or TRUSTED_AUTH_HEADER is configured, so the
 	// login page knows to try an anonymous auth refresh before showing the form.
 	AUTO_LOGIN bool `json:",omitzero"`
@@ -45,7 +47,7 @@ func isAppRoute(urlPath, basePath string) bool {
 	}
 	urlPath = strings.TrimSuffix(urlPath, "/")
 	switch urlPath {
-	case "", "/containers", "/smart", "/monitors", "/settings", "/forgot-password", "/request-otp":
+	case "", "/containers", "/smart", "/monitors", "/software-updates", "/tls-monitoring", "/traffic-audit", "/uptime-monitoring", "/settings", "/forgot-password", "/request-otp":
 		return true
 	}
 	// routes with a single required (/system/:id) or optional (/settings/:name?) param
@@ -60,9 +62,10 @@ func isAppRoute(urlPath, basePath string) bool {
 func getPublicAppInfo(hub *Hub) PublicAppInfo {
 	parsedURL, _ := url.Parse(hub.appURL)
 	info := PublicAppInfo{
-		BASE_PATH:   strings.TrimSuffix(parsedURL.Path, "/") + "/",
-		HUB_VERSION: beszel.Version,
-		HUB_URL:     hub.appURL,
+		BASE_PATH:        strings.TrimSuffix(parsedURL.Path, "/") + "/",
+		HUB_VERSION:      beszel.Version,
+		HUB_URL:          hub.appURL,
+		PERSONAL_MODULES: personal.EnabledModules(),
 	}
 	if val, _ := utils.GetEnv("OAUTH_DISABLE_POPUP"); val == "true" {
 		info.OAUTH_DISABLE_POPUP = true

@@ -7,6 +7,7 @@ declare global {
 		BASE_PATH: string
 		HUB_VERSION: string
 		HUB_URL: string
+		PERSONAL_MODULES?: string[]
 		OAUTH_DISABLE_POPUP: boolean
 		AUTO_LOGIN?: boolean
 	}
