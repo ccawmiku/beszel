@@ -32,5 +32,5 @@
 
 - 源端未保存或覆盖的 TLS 历史采样无法从原快照恢复。软件更新活动队列通过保留原 Durable Object 绑定延续，跨账号复制活动状态仍需要单独迁移。
 - Uptime 独立状态页保留核心功能和认证，原 Next.js 组件级行为及旧 API 客户端兼容仍需部署端核对。对海外的实际 Cloudflare 探针调度、Webhook 和代理账户需要预生产烟测。
-- Linux amd64 用于本地运行验证。其它平台和仓库端 CI 状态需要取各次构建附件核对。
-- 当前连接中未找到可确认的个人 Beszel 目标仓库。分支、提交和 PR 描述留在本地。无生产部署、真实数据导入或上游 PR。
+- Linux amd64 用于本地运行验证。推送触发的 GitHub Actions 已完成八个平台的构建，其中 Windows Agent 从源码构建。其它平台的原生运行仍待验证。
+- 整合分支已推送到个人 fork，并保留为草稿 PR。无生产部署、真实数据导入或上游 PR。[个人 fork 的 PR #1](https://github.com/ccawmiku/beszel/pull/1) · [八平台构建](https://github.com/ccawmiku/beszel/actions/runs/46715408017)

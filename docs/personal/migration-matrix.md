@@ -22,7 +22,7 @@
 - [ ] 完成所有 CI 矩阵平台和预生产 Cloudflare 验证。
 - [x] 提供发布、部署、升级、回滚及上游同步工作流和文档。
 - [x] 提交独立分支并准备 [PR 描述](pr-description.md)。
-- [ ] 确认可写的个人 Beszel 目标仓库并建立 PR。
+- [x] 确认可写的个人 Beszel 目标仓库并建立 [草稿 PR](https://github.com/ccawmiku/beszel/pull/1)。
 
 ## 来源到验收
 

@@ -87,6 +87,7 @@ jobs:
           done
           docker build -t beszel-personal-tls:local extensions/tls
           docker run --rm --network none beszel-personal-tls:local --help
+          docker save beszel-personal-tls:local | gzip > build/personal/tls-image.tar.gz
           (cd build/personal && sha256sum *-image.tar.gz >> SHA256SUMS)
       - uses: actions/upload-artifact@v6
         with:

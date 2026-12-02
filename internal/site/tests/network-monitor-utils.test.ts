@@ -1,9 +1,6 @@
-import { describe, expect, mock, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 
-mock.module("@lingui/core/macro", () => ({
-	t: (strings: string | TemplateStringsArray) => (typeof strings === "string" ? strings : (strings?.[0] ?? "")),
-	plural: (_count: number, forms: { other?: string }) => forms.other ?? "",
-}))
+import "./mock-lingui"
 
 const {
 	formatMonitorFields,
