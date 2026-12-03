@@ -84,6 +84,26 @@ const additionalColumns = {
 
 const hiddenOnMobile = "hidden sm:table-cell"
 
+function checkKind(kind: unknown) {
+	return typeof kind === "string" && Object.hasOwn(checkKindLabels, kind)
+		? checkKindLabels[kind as keyof typeof checkKindLabels]
+		: undefined
+}
+
+function ObservationSubtitle({ module, row }: { module: Module; row: Observation }) {
+	const { _ } = useMessages()
+	const kind = module === "tls" ? checkKind(row.details.kind) : undefined
+	const { currentVersion, latestVersion } = row.details
+	const versions =
+		module === "updates" && (typeof currentVersion === "string" || typeof latestVersion === "string")
+			? [currentVersion, latestVersion]
+					.filter((version): version is string => typeof version === "string" && version !== "")
+					.join(" → ")
+			: ""
+	const subtitle = kind ? _(kind) : versions
+	return subtitle && <div className="mt-1 text-xs text-muted-foreground sm:hidden">{subtitle}</div>
+}
+
 export default function MonitoringPage({ module, device }: { module: Module; device?: string }) {
 	const { _ } = useMessages()
 	if (!personalEnabled(module)) return <h1 className="my-14 text-center text-3xl">404</h1>
@@ -352,6 +372,7 @@ function Observations({ module, title, device }: { module: Module; title: string
 												>
 													{row.label}
 												</Button>
+												<ObservationSubtitle module={module} row={row} />
 											</TableCell>
 											<TableCell>
 												<Status row={row} />
@@ -367,11 +388,8 @@ function Observations({ module, title, device }: { module: Module; title: string
 														? row.details[key]
 															? t`Yes`
 															: t`No`
-														: module === "tls" &&
-																key === "kind" &&
-																typeof row.details.kind === "string" &&
-																Object.hasOwn(checkKindLabels, row.details.kind)
-															? _(checkKindLabels[row.details.kind as keyof typeof checkKindLabels])
+														: module === "tls" && key === "kind"
+															? _(checkKind(row.details.kind) ?? msg`Unknown`)
 															: display(row.details[key])}
 												</TableCell>
 											))}

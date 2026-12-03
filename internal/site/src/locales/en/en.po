@@ -3090,6 +3090,7 @@ msgid "Universal token"
 msgstr "Universal token"
 
 #. Context: Battery state
+#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/status.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
