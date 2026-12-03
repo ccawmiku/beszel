@@ -27,6 +27,11 @@ func TestIsAppRoute(t *testing.T) {
 		{"/system/abc123/", "/", true},
 		{"/settings", "/", true},
 		{"/settings/general", "/", true},
+		{"/software-updates/system:abc123", "/", true},
+		{"/tls-monitoring/node:edge-a", "/", true},
+		{"/traffic-audit/system:abc123", "/", true},
+		{"/traffic-audit/system:abc123/extra", "/", false},
+		{"/beszel/software-updates/global", "/beszel/", true},
 
 		// unknown paths
 		{"/.env", "/", false},

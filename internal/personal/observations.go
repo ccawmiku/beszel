@@ -84,6 +84,9 @@ func Register(event *core.ServeEvent, authorizeAdmin func(*core.RequestEvent) er
 		path := prefix + m.name
 		event.Router.POST(path+"/observations", m.ingest).Unbind(apis.DefaultLoadAuthTokenMiddlewareId, apis.DefaultRejectUnknownTokenMiddlewareId).BindFunc(m.authorizeMachine)
 		event.Router.GET(path+"/observations", m.list).BindFunc(private)
+		if m.name != "uptime" {
+			event.Router.GET(path+"/devices", m.listDevices).BindFunc(private)
+		}
 		event.App.Cron().MustAdd("personal-retention-"+m.name, "37 * * * *", func() {
 			if err := m.prune(event.App, time.Now()); err != nil {
 				event.App.Logger().Warn("Personal monitoring retention failed", "module", m.name, "error", err)

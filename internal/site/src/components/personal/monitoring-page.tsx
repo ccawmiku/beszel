@@ -2,56 +2,35 @@ import { msg } from "@lingui/core/macro"
 import { useLingui as useMessages } from "@lingui/react"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useStore } from "@nanostores/react"
-import { ChevronLeftIcon, ChevronRightIcon, RefreshCwIcon } from "lucide-react"
+import {
+	ArrowLeftIcon,
+	ArrowUpDownIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
+	RefreshCwIcon,
+	ServerIcon,
+} from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
-import { CartesianGrid, Legend, Line, LineChart, XAxis, YAxis } from "recharts"
 import { FooterRepoLink } from "@/components/footer-repo-link"
 import Spinner from "@/components/spinner"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ChartContainer, ChartTooltip } from "@/components/ui/chart"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { $allSystemsById } from "@/lib/stores"
-import { cn } from "@/lib/utils"
-import { display, type List, type Observation, personalApi, timeRange, usePersonalRequest } from "./data"
-import { type Module, modules, personalEnabled } from "./modules"
+import { Link } from "@/components/router"
+import { cn, decimalString, formatBytes } from "@/lib/utils"
+import { display, type Device, type List, type Observation, personalApi, timeRange, usePersonalRequest } from "./data"
+import { devicePath, type DeviceModule, type Module, modules, personalEnabled } from "./modules"
 import { TrafficDetails } from "./traffic-details"
 import { UptimeConfig } from "./uptime-config"
 
-const status = {
-	ok: [msg`Normal`, "bg-green-500"],
-	warning: [msg`Warning`, "bg-yellow-500"],
-	critical: [msg`Critical`, "bg-red-500"],
-	offline: [msg`Offline`, "bg-red-500"],
-	unavailable: [msg`Not collected`, "bg-muted-foreground/40"],
-	paused: [msg`Paused`, "bg-primary/40"],
-	maintenance: [msg`Maintenance`, "bg-primary/60"],
-	unknown: [msg`Unknown`, "bg-muted-foreground/40"],
-	stale: [msg`Data expired`, "bg-yellow-500"],
-} as const
-
-function Status({ row }: { row: Observation }) {
-	const { _ } = useMessages()
-	const original = Object.hasOwn(status, row.status) ? status[row.status as keyof typeof status] : status.unknown
-	const [label, color] = row.stale ? status.stale : original
-	return (
-		<Tooltip>
-			<TooltipTrigger asChild>
-				<span tabIndex={0} className="inline-flex items-center gap-2 whitespace-nowrap">
-					<span className={cn("size-2 shrink-0 rounded-full", color)} />
-					{_(label)}
-				</span>
-			</TooltipTrigger>
-			<TooltipContent>
-				{row.stale ? _(original[0]) : _(label)} · {new Date(row.observedAt).toLocaleString()}
-			</TooltipContent>
-		</Tooltip>
-	)
-}
+import { DeviceList } from "./device-list"
+import { checkKindLabels, Diagnostics } from "./diagnostics"
+import { MonitoringChart } from "./monitoring-chart"
+import { Status } from "./status"
 
 const kinds = {
 	updates: [
@@ -92,7 +71,7 @@ const additionalColumns = {
 		["alertStatus", msg`Alert status`],
 	],
 	tls: [
-		["node", msg`Probe`],
+		["kind", msg`Type`],
 		["target", msg`Target`],
 	],
 	traffic: [],
@@ -105,20 +84,81 @@ const additionalColumns = {
 
 const hiddenOnMobile = "hidden sm:table-cell"
 
-export default function MonitoringPage({ module }: { module: Module }) {
+export default function MonitoringPage({ module, device }: { module: Module; device?: string }) {
 	const { _ } = useMessages()
 	if (!personalEnabled(module)) return <h1 className="my-14 text-center text-3xl">404</h1>
-	return <Observations module={module} title={_(modules[module].title)} />
+	const title = _(modules[module].title)
+	return module === "uptime" ? (
+		<>
+			<Observations module={module} title={title} />
+			<FooterRepoLink />
+		</>
+	) : (
+		<DeviceMonitoring module={module} title={title} device={device && decodeDevice(device)} />
+	)
 }
 
-function Observations({ module, title }: { module: Module; title: string }) {
+function decodeDevice(device: string) {
+	try {
+		return decodeURIComponent(device)
+	} catch {
+		return device
+	}
+}
+
+function DeviceMonitoring({ module, title, device }: { module: DeviceModule; title: string; device?: string }) {
+	const { t } = useLingui()
+	const systems = useStore($allSystemsById)
+	const [refresh, setRefresh] = useState(0)
+	const result = usePersonalRequest<{ devices: Device[] }>(`${personalApi(module)}/devices`, refresh)
+	const devices = (result?.data?.devices ?? []).map((item) => ({
+		...item,
+		name: (item.systemId && systems[item.systemId]?.name) || item.label || item.key,
+	}))
+	const name =
+		device === "global"
+			? t`Global records`
+			: (devices.find((entry) => entry.key === device)?.name ??
+				(device?.startsWith("system:") ? systems[device.slice(7)]?.name : undefined) ??
+				device)
+	useEffect(() => {
+		document.title = `${name ? `${name} · ` : ""}${title} / Beszel`
+	}, [name, title])
+	return (
+		<>
+			{device ? (
+				<>
+					<Button asChild variant="ghost" size="sm" className="mb-3 gap-2">
+						<Link href={devicePath(module)}>
+							<ArrowLeftIcon className="size-4 rtl:rotate-180" />
+							{title}
+						</Link>
+					</Button>
+					<Observations key={device} module={module} title={name ?? title} device={device} />
+				</>
+			) : (
+				<DeviceList
+					module={module}
+					title={title}
+					devices={devices.filter((item) => item.key !== "global")}
+					global={devices.some((item) => item.key === "global")}
+					loading={!result}
+					error={result?.error}
+					onRefresh={() => setRefresh((value) => value + 1)}
+				/>
+			)}
+			<FooterRepoLink />
+		</>
+	)
+}
+
+function Observations({ module, title, device }: { module: Module; title: string; device?: string }) {
 	const { _ } = useMessages()
 	const { t } = useLingui()
 	const systems = useStore($allSystemsById)
 	const [search, setSearch] = useState("")
 	const [kind, setKind] = useState(module === "traffic" ? "domain" : module === "uptime" ? "monitor" : "all")
 	const [rootDomain, setRootDomain] = useState("")
-	const [systemId, setSystem] = useState("all")
 	const [page, setPage] = useState(1)
 	const [hours, setHours] = useState(24)
 	const [sort, setSort] = useState("time")
@@ -133,7 +173,7 @@ function Observations({ module, title }: { module: Module; title: string }) {
 	}, [hours, refresh])
 	const filters = {
 		...(kind !== "all" && { kind }),
-		...(systemId !== "all" && { systemId }),
+		...(device && { device }),
 		...(search && { search }),
 	}
 	const query = new URLSearchParams({
@@ -146,29 +186,25 @@ function Observations({ module, title }: { module: Module; title: string }) {
 		aggregateTraffic ? undefined : `${personalApi(module)}/observations?${query}`,
 		refresh
 	)
-	const columns: ReadonlyArray<readonly [string, (typeof additionalColumns.updates)[0][1]]> = traffic
-		? kind === "source"
-			? [
-					["uploadBytes", msg`Upload (bytes)`],
-					["downloadBytes", msg`Download (bytes)`],
-					["countryCode", msg`Country`],
-				]
-			: [
-					["txBytes", msg`Upload (bytes)`],
-					["rxBytes", msg`Download (bytes)`],
-				]
-		: additionalColumns[module]
+	const columns = additionalColumns[module]
 	const items = result?.data?.items
 	useEffect(() => {
-		document.title = `${title} / Beszel`
-	}, [title])
+		if (module === "uptime") document.title = `${title} / Beszel`
+	}, [module, title])
 
 	return (
 		<>
-			<Card>
-				<CardHeader className="gap-4">
+			<Card className="w-full min-w-0 px-3 py-5 sm:px-6 sm:py-6">
+				<CardHeader className="mb-3 gap-3 p-0 sm:mb-4">
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<CardTitle>{title}</CardTitle>
+						<div className="min-w-0 px-2 sm:px-1">
+							<CardTitle className="wrap-anywhere">{title}</CardTitle>
+							{device && device !== "global" && (
+								<CardDescription className="mt-2">
+									<Trans>Device details</Trans>
+								</CardDescription>
+							)}
+						</div>
 						<div className="flex gap-2">
 							{module === "uptime" && (
 								<Button variant="outline" onClick={() => setConfiguration(true)}>
@@ -209,9 +245,11 @@ function Observations({ module, title }: { module: Module; title: string }) {
 									<SelectValue />
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="all">
-										<Trans>All</Trans>
-									</SelectItem>
+									{!traffic && (
+										<SelectItem value="all">
+											<Trans>All</Trans>
+										</SelectItem>
+									)}
 									{kinds[module].map(([id, label]) => (
 										<SelectItem key={id} value={id}>
 											{_(label)}
@@ -222,27 +260,6 @@ function Observations({ module, title }: { module: Module; title: string }) {
 						}
 						{traffic && (
 							<>
-								<Select
-									value={systemId}
-									onValueChange={(value) => {
-										setSystem(value)
-										setPage(1)
-									}}
-								>
-									<SelectTrigger className="w-36" aria-label={t`System`}>
-										<SelectValue />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="all">
-											<Trans>All Systems</Trans>
-										</SelectItem>
-										{Object.values(systems).map((system) => (
-											<SelectItem key={system.id} value={system.id}>
-												{system.name}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
 								<RangeSelect
 									hours={hours}
 									onChange={(value) => {
@@ -265,9 +282,10 @@ function Observations({ module, title }: { module: Module; title: string }) {
 						)}
 					</div>
 				</CardHeader>
-				<CardContent className="pt-0">
+				<div className="min-w-0">
+					{rootDomain && <p className="mb-3 px-1 text-sm font-medium wrap-anywhere">{rootDomain}</p>}
 					{traffic && kind === "domain" && (
-						<TrafficChart range={range} systemId={systemId} search={search} refresh={refresh} />
+						<TrafficChart range={range} device={device} hours={hours} search={search} refresh={refresh} />
 					)}
 					{aggregateTraffic ? (
 						<TrafficDetails
@@ -286,29 +304,33 @@ function Observations({ module, title }: { module: Module; title: string }) {
 							}}
 						/>
 					) : (
-						<div className="rounded-md border">
-							<Table>
+						<div className="overflow-hidden rounded-md border">
+							<Table className="min-w-full">
 								<TableHeader>
 									<TableRow>
 										<TableHead>
 											<Button
 												variant="ghost"
 												size="sm"
-												className="-ms-2"
+												className="-ms-2 gap-1.5"
 												onClick={() => {
 													setSort(sort === "label" ? "time" : "label")
 													setPage(1)
 												}}
 											>
+												<ServerIcon className="size-4" />
 												<Trans>Name</Trans>
+												<ArrowUpDownIcon className="size-4" />
 											</Button>
 										</TableHead>
 										<TableHead>
 											<Trans>Status</Trans>
 										</TableHead>
-										<TableHead className={hiddenOnMobile}>
-											<Trans>System</Trans>
-										</TableHead>
+										{!device && (
+											<TableHead className={hiddenOnMobile}>
+												<Trans>System</Trans>
+											</TableHead>
+										)}
 										{columns.map(([key, label]) => (
 											<TableHead key={key} className={hiddenOnMobile}>
 												{_(label)}
@@ -321,11 +343,11 @@ function Observations({ module, title }: { module: Module; title: string }) {
 								</TableHeader>
 								<TableBody>
 									{items?.map((row) => (
-										<TableRow key={JSON.stringify([row.systemId, row.key, row.observedAt])}>
-											<TableCell className="max-w-52 break-all">
+										<TableRow key={JSON.stringify([row.systemId, row.key, row.observedAt])} className="h-15">
+											<TableCell className="max-w-52 wrap-anywhere">
 												<Button
 													variant="link"
-													className="h-auto p-0 text-start whitespace-normal"
+													className="h-auto justify-start wrap-anywhere p-0 text-start font-medium whitespace-normal"
 													onClick={() => setSelected(row)}
 												>
 													{row.label}
@@ -334,27 +356,38 @@ function Observations({ module, title }: { module: Module; title: string }) {
 											<TableCell>
 												<Status row={row} />
 											</TableCell>
-											<TableCell className={hiddenOnMobile}>
-												{display((row.systemId && systems[row.systemId]?.name) || row.details.host || row.systemId)}
-											</TableCell>
+											{!device && (
+												<TableCell className={hiddenOnMobile}>
+													{display((row.systemId && systems[row.systemId]?.name) || row.details.host || row.systemId)}
+												</TableCell>
+											)}
 											{columns.map(([key]) => (
 												<TableCell key={key} className={cn("max-w-48 break-words", hiddenOnMobile)}>
 													{typeof row.details[key] === "boolean"
 														? row.details[key]
 															? t`Yes`
 															: t`No`
-														: display(row.details[key])}
+														: module === "tls" &&
+																key === "kind" &&
+																typeof row.details.kind === "string" &&
+																Object.hasOwn(checkKindLabels, row.details.kind)
+															? _(checkKindLabels[row.details.kind as keyof typeof checkKindLabels])
+															: display(row.details[key])}
 												</TableCell>
 											))}
-											<TableCell className={hiddenOnMobile}>{new Date(
-													typeof row.details.sourceObservedAt === "string" && Number.isFinite(Date.parse(row.details.sourceObservedAt))
-														? row.details.sourceObservedAt : row.observedAt,
-												).toLocaleString()}</TableCell>
+											<TableCell className={hiddenOnMobile}>
+												{new Date(
+													typeof row.details.sourceObservedAt === "string" &&
+														Number.isFinite(Date.parse(row.details.sourceObservedAt))
+														? row.details.sourceObservedAt
+														: row.observedAt
+												).toLocaleString()}
+											</TableCell>
 										</TableRow>
 									))}
 									{!items?.length && (
 										<TableRow>
-											<TableCell colSpan={columns.length + 4} className="relative h-24 text-center">
+											<TableCell colSpan={columns.length + (device ? 3 : 4)} className="relative h-24 text-center">
 												{!result ? (
 													<div role="status" aria-label={t`Loading`}>
 														<Spinner />
@@ -376,11 +409,10 @@ function Observations({ module, title }: { module: Module; title: string }) {
 					{!aggregateTraffic && (page > 1 || result?.data?.hasMore) && (
 						<Pagination page={page} more={!!result?.data?.hasMore} onChange={setPage} />
 					)}
-				</CardContent>
+				</div>
 			</Card>
-			{selected && <Details module={module} row={selected} onClose={() => setSelected(undefined)} />}
+			{selected && <Details module={module} device={device} row={selected} onClose={() => setSelected(undefined)} />}
 			{configuration && <UptimeConfig onClose={() => setConfiguration(false)} />}
-			<FooterRepoLink />
 		</>
 	)
 }
@@ -439,7 +471,17 @@ function RangeSelect({ hours, onChange }: { hours: number; onChange: (hours: num
 	)
 }
 
-function Details({ module, row, onClose }: { module: Module; row: Observation; onClose: () => void }) {
+function Details({
+	module,
+	device,
+	row,
+	onClose,
+}: {
+	module: Module
+	device?: string
+	row: Observation
+	onClose: () => void
+}) {
 	const { t } = useLingui()
 	const [page, setPage] = useState(1)
 	const [hours, setHours] = useState(24)
@@ -447,18 +489,15 @@ function Details({ module, row, onClose }: { module: Module; row: Observation; o
 	const query = new URLSearchParams({
 		...range,
 		key: row.key,
-		systemId: row.systemId || "",
+		...(device ? { device } : { systemId: row.systemId || "" }),
 		history: "true",
 		page: String(page),
 	})
 	const result = usePersonalRequest<List>(`${personalApi(module)}/observations?${query}`, 0)
 	const latency = result?.data?.items
 		.map((item) => ({
-			at: item.observedAt,
-			latency: item.details.latencyMs ??
-			(item.details.metrics as Record<string, unknown> | undefined)?.tlsMs ??
-			(item.details.metrics as Record<string, unknown> | undefined)?.httpMs ??
-			(item.details.metrics as Record<string, unknown> | undefined)?.tcpMs ?? null,
+			created: Date.parse(item.observedAt),
+			latency: observationLatency(item),
 		}))
 		.reverse()
 	return (
@@ -470,19 +509,12 @@ function Details({ module, row, onClose }: { module: Module; row: Observation; o
 		>
 			<SheetContent className="w-full overflow-y-auto sm:max-w-xl">
 				<SheetHeader>
-					<SheetTitle className="break-words pe-8">{row.label}</SheetTitle>
+					<SheetTitle className="wrap-anywhere pe-8">{row.label}</SheetTitle>
 					<SheetDescription>{new Date(row.observedAt).toLocaleString()}</SheetDescription>
 				</SheetHeader>
 				<div className="space-y-4 px-4 pb-4">
 					<Status row={row} />
-					<dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2 text-sm">
-						{Object.entries(row.details).map(([name, value]) => (
-							<div key={name} className="contents">
-								<dt className="break-all text-muted-foreground">{name}</dt>
-								<dd className="min-w-0 whitespace-pre-wrap break-words">{display(value)}</dd>
-							</div>
-						))}
-					</dl>
+					<Diagnostics module={module} row={row} />
 					<div className="flex items-center justify-between gap-2">
 						<h2 className="font-semibold">
 							<Trans>History</Trans>
@@ -496,7 +528,12 @@ function Details({ module, row, onClose }: { module: Module; row: Observation; o
 						/>
 					</div>
 					{latency?.some((sample) => typeof sample.latency === "number") && (
-						<TimeChart data={latency} lines={[["latency", t`Latency (ms)`, "#3b82f6"]]} />
+						<MonitoringChart
+							data={latency}
+							hours={hours}
+							title={t`Latency (ms)`}
+							series={[{ key: "latency", label: t`Latency (ms)`, color: 5 }]}
+						/>
 					)}
 					{result?.error && (
 						<p role="alert">
@@ -530,19 +567,27 @@ function Details({ module, row, onClose }: { module: Module; row: Observation; o
 	)
 }
 
+function observationLatency(row: Observation) {
+	const metrics = row.details.metrics as Record<string, unknown> | undefined
+	const value = row.details.latencyMs ?? metrics?.tlsMs ?? metrics?.httpMs ?? metrics?.tcpMs
+	return typeof value === "number" ? value : null
+}
+
 function TrafficChart({
 	range,
-	systemId,
+	device,
+	hours,
 	search,
 	refresh,
 }: {
 	range: ReturnType<typeof timeRange>
-	systemId: string
+	device?: string
+	hours: number
 	search: string
 	refresh: number
 }) {
 	const { t } = useLingui()
-	const query = new URLSearchParams({ ...range, ...(systemId !== "all" && { systemId }), search })
+	const query = new URLSearchParams({ ...range, ...(device && { device }), search })
 	const result = usePersonalRequest<{
 		buckets: Array<{ at: string; txBytes: number | null; rxBytes: number | null }>
 		periodSeconds: number
@@ -556,44 +601,28 @@ function TrafficChart({
 	const buckets = result.data.buckets
 	const step = result.data.periodSeconds * 1000
 	const chart = buckets.flatMap((bucket, index) => {
-		const previous = buckets[index - 1]
-		return previous && Date.parse(bucket.at) - Date.parse(previous.at) > step
-			? [{ at: new Date(Date.parse(previous.at) + step).toISOString(), txBytes: null, rxBytes: null }, bucket]
-			: [bucket]
+		const created = Date.parse(bucket.at)
+		const point = { created, txBytes: bucket.txBytes, rxBytes: bucket.rxBytes }
+		const previous = index > 0 && Date.parse(buckets[index - 1].at)
+		return previous && created - previous > step
+			? [{ created: previous + step, txBytes: null, rxBytes: null }, point]
+			: [point]
 	})
 	return (
-		<TimeChart
-			data={chart}
-			lines={[
-				["txBytes", t`Upload (bytes)`, "#3b82f6"],
-				["rxBytes", t`Download (bytes)`, "#16a34a"],
-			]}
-		/>
-	)
-}
-
-function TimeChart({ data, lines }: { data: { at: string }[]; lines: [string, string, string][] }) {
-	return (
-		<ChartContainer className="mb-4 h-48 w-full">
-			<LineChart data={data} margin={{ right: 12 }}>
-				<CartesianGrid vertical={false} />
-				<XAxis
-					dataKey="at"
-					tickFormatter={(value) => new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-				/>
-				<YAxis
-					width={64}
-					tickFormatter={(value) => Intl.NumberFormat(undefined, { notation: "compact" }).format(value)}
-				/>
-				<ChartTooltip
-					labelFormatter={(value) => new Date(value).toLocaleString()}
-					contentStyle={{ background: "var(--card)", color: "var(--card-foreground)" }}
-				/>
-				<Legend />
-				{lines.map(([key, name, stroke]) => (
-					<Line key={key} dataKey={key} name={name} stroke={stroke} dot={data.length < 15} isAnimationActive={false} />
-				))}
-			</LineChart>
-		</ChartContainer>
+		<div className="mb-4">
+			<MonitoringChart
+				title={t`Traffic history`}
+				data={chart}
+				hours={hours}
+				format={(value) => {
+					const bytes = formatBytes(value)
+					return `${decimalString(bytes.value)} ${bytes.unit}`
+				}}
+				series={[
+					{ key: "txBytes", label: t`Sent`, color: 5 },
+					{ key: "rxBytes", label: t`Received`, color: 2 },
+				]}
+			/>
+		</div>
 	)
 }

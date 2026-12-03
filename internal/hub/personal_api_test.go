@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"testing"
 	"time"
 
@@ -59,6 +60,10 @@ func TestPersonalMonitoringObservations(t *testing.T) {
 	require.Equal(t, http.StatusUnauthorized, response.Code, response.Body.String())
 	response = personalRequest(handler, http.MethodGet, path, readerToken, nil)
 	require.Equal(t, http.StatusForbidden, response.Code, response.Body.String())
+	response = personalRequest(handler, http.MethodGet, "updates/devices", readerToken, nil)
+	require.Equal(t, http.StatusForbidden, response.Code, response.Body.String())
+	response = personalRequest(handler, http.MethodGet, "updates/devices", machine, nil)
+	require.Equal(t, http.StatusUnauthorized, response.Code, response.Body.String())
 	response = personalRequest(handler, http.MethodGet, "tls/observations", adminToken, nil)
 	require.Equal(t, http.StatusNotFound, response.Code, response.Body.String())
 
@@ -94,6 +99,64 @@ func TestPersonalMonitoringObservations(t *testing.T) {
 	require.NoError(t, json.Unmarshal(response.Body.Bytes(), &list))
 	require.Len(t, list.Items, 2)
 	require.False(t, list.Items[1].Stale)
+}
+
+func TestPersonalMonitoringDeviceScope(t *testing.T) {
+	const tlsToken = "fixture-tls-token-for-local-tests-only"
+	t.Setenv("BESZEL_PERSONAL_TLS_TOKEN", tlsToken)
+	hub, handler := firstUserTestMux(t)
+	defer hub.Cleanup()
+	admin, err := beszelTests.CreateUserWithRole(hub, "device-admin@example.invalid", "password123", "admin")
+	require.NoError(t, err)
+	adminToken, err := admin.NewAuthToken()
+	require.NoError(t, err)
+	now := time.Now().UTC()
+	record := func(key, kind, node, label, status string, at time.Time) map[string]any {
+		return map[string]any{"key": key, "label": label, "observedAt": at.Format(time.RFC3339Nano), "status": status,
+			"details": map[string]any{"kind": kind, "node": node, "config": map[string]any{"name": label}}}
+	}
+	response := personalRequest(handler, http.MethodPost, "tls/observations", "Bearer "+tlsToken, map[string]any{
+		"version": 1,
+		"observations": []map[string]any{
+			record("edge-a:heartbeat", "heartbeat", "edge-a", "Edge A", "ok", now.Add(-time.Minute)),
+			record("edge-a:incident:agent", "incident", "edge-a", "Old incident", "critical", now),
+			record("edge-b:heartbeat", "heartbeat", "edge-b", "Edge B", "paused", now.Add(-time.Minute)),
+			record("edge-b:agent:target", "agent", "edge-b", "Edge B", "critical", now.Add(-time.Hour)),
+		},
+	})
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	response = personalRequest(handler, http.MethodGet, "tls/devices", adminToken, nil)
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	var list struct {
+		Devices []struct {
+			Key        string
+			Label      string
+			Status     string
+			ObservedAt string
+			Stale      bool
+		}
+	}
+	require.NoError(t, json.Unmarshal(response.Body.Bytes(), &list))
+	require.Len(t, list.Devices, 2)
+	for _, device := range list.Devices {
+		require.False(t, device.Stale)
+		require.NotEmpty(t, device.ObservedAt)
+		switch device.Key {
+		case "node:edge-a":
+			require.Equal(t, "ok", device.Status)
+			require.Equal(t, "Edge A", device.Label)
+		case "node:edge-b":
+			require.Equal(t, "paused", device.Status)
+			require.Equal(t, "Edge B", device.Label)
+		default:
+			t.Fatalf("unexpected device %q", device.Key)
+		}
+	}
+	response = personalRequest(handler, http.MethodGet, "tls/observations?device="+url.QueryEscape("node:edge-a"), adminToken, nil)
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), "Old incident")
+	require.Contains(t, response.Body.String(), "Edge A")
+	require.NotContains(t, response.Body.String(), "Edge B")
 }
 
 func TestPersonalUptimeConfig(t *testing.T) {
