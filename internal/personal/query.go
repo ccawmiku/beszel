@@ -11,6 +11,11 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
+const latestObservations = ` AND NOT EXISTS (SELECT 1 FROM personal_observations AS newer
+		WHERE newer.module=o.module AND newer.series_key=o.series_key
+		AND newer.system_id=o.system_id AND newer.observed_at>o.observed_at)
+		AND coalesce(json_extract(o.details, '$.retired'), 0) <> 1`
+
 type listItem struct {
 	observation
 	Stale bool `json:"stale"`
@@ -35,6 +40,18 @@ func observationFilter(e *core.RequestEvent, name string) (dbx.Params, string, e
 		if value := q.Get(field.param); value != "" || (field.param == "systemId" && q.Has(field.param)) {
 			params[field.param] = value
 			filters.WriteString(" AND o." + field.column + "={:" + field.param + "}")
+		}
+	}
+	if device := q.Get("device"); device != "" {
+		if !validText(device, 256) {
+			return nil, "", e.BadRequestError("Invalid monitoring device.", nil)
+		}
+		if id, ok := strings.CutPrefix(device, "system:"); ok && id != "" {
+			params["device"] = id
+			filters.WriteString(" AND o.system_id={:device}")
+		} else {
+			params["device"] = device
+			filters.WriteString(" AND o.system_id='' AND (" + deviceKey + ")={:device}")
 		}
 	}
 	if term := strings.TrimSpace(q.Get("search")); term != "" {
@@ -64,10 +81,7 @@ func (m module) list(e *core.RequestEvent) error {
 		order = "o.label COLLATE NOCASE, " + order
 	}
 	if q.Get("history") != "true" {
-		where += ` AND NOT EXISTS (SELECT 1 FROM personal_observations AS newer
-			WHERE newer.module=o.module AND newer.series_key=o.series_key
-			AND newer.system_id=o.system_id AND newer.observed_at>o.observed_at)`
-		where += " AND coalesce(json_extract(o.details, '$.retired'), 0) <> 1"
+		where += latestObservations
 	}
 	rows := make([]observation, 0, perPage+1)
 	err = e.App.DB().NewQuery(`SELECT o.series_key, o.system_id, o.observed_at, o.label, o.status, o.details

@@ -89,7 +89,10 @@ const App = memo(() => {
 		return <Settings />
 	}
 	const personalPage = personalNavigation.find((entry) => entry.route === page.route)
-	if (personalPage) return <PersonalMonitoring key={personalPage.id} module={personalPage.id} />
+	if (personalPage) {
+		const device = "device" in page.params ? page.params.device : undefined
+		return <PersonalMonitoring key={personalPage.id} module={personalPage.id} device={device} />
+	}
 })
 
 const Layout = () => {

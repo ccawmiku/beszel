@@ -19,6 +19,8 @@
 4. 开启流量审计前，必须在 `BESZEL_PERSONAL_TRAFFIC_SYSTEMS` 配置允许的 Beszel 系统 ID。其他模块也支持 `BESZEL_PERSONAL_<MODULE>_SYSTEMS` 可选允许列表，设置后只接受列出的已存在 ID。无主机数据会被明确拒绝，软件更新需要传输全局 Dependabot 和心跳时，请留空该允许列表。
 5. 核对管理员的页面、更新时间和事件。普通用户继续按 Beszel 原权限访问已有功能。
 
+软件更新、TLS 监控和流量审计首页按设备显示模块状态及最近检查时间。点击设备进入该设备的详情。软件更新的 Dependabot 等跨设备记录可从「全局记录」打开。未关联 Beszel 系统的旧软件更新记录和 TLS 探针仍按来源分组，设备与各模块的健康状态分别计算。
+
 [软件更新](updates.md) · [TLS 监控](tls.md) · [流量审计](traffic.md) · [可用性监控](uptime.md) · [迁移矩阵](migration-matrix.md)
 
 ## 构建和容器

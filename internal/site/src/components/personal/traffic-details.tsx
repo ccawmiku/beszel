@@ -2,6 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { decimalString, formatBytes } from "@/lib/utils"
 import Spinner from "@/components/spinner"
 import { personalApi, usePersonalRequest } from "./data"
 
@@ -42,6 +43,12 @@ function number(value?: number | null) {
 	return value == null ? "—" : new Intl.NumberFormat().format(value)
 }
 
+function bytes(value?: number | null) {
+	if (value == null) return "—"
+	const formatted = formatBytes(value)
+	return `${decimalString(formatted.value)} ${formatted.unit}`
+}
+
 function percent(value?: number) {
 	return value === undefined
 		? "—"
@@ -70,28 +77,29 @@ export function TrafficDetails({
 	return (
 		<>
 			<div className="rounded-md border">
-				<Table>
+				<Table className="table-fixed">
 					<TableHeader>
 						<TableRow>
-							<TableHead>
+							<TableHead className="w-[44%] sm:w-2/5">
 								<Trans>Name</Trans>
 							</TableHead>
-							<TableHead className="text-end">{t`Upload (bytes)`}</TableHead>
-							<TableHead className="text-end">{t`Download (bytes)`}</TableHead>
-							<TableHead className="text-end">
+							<TableHead className="w-[28%] px-2 text-end sm:w-auto sm:px-4">{t`Sent`}</TableHead>
+							<TableHead className="w-[28%] px-2 text-end sm:w-auto sm:px-4">{t`Received`}</TableHead>
+							<TableHead className="hidden text-end sm:table-cell">
 								<Trans>Connections</Trans>
 							</TableHead>
-							<TableHead>{sources ? t`Country` : t`Share`}</TableHead>
+							<TableHead className="hidden text-end sm:table-cell">{sources ? t`Country` : t`Share`}</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
 						{result?.rows.map((row) => (
 							<TableRow key={row.label}>
-								<TableCell className="max-w-60 break-all">
+								<TableCell className="min-w-0 whitespace-normal">
 									{row.rootDomain && kind === "domain" && !row.unidentified ? (
 										<Button
 											variant="link"
-											className="h-auto p-0 text-start whitespace-normal"
+											className="block h-auto max-w-full truncate p-0 text-start"
+											title={row.label}
 											onClick={() => onDomain(row.rootDomain!)}
 										>
 											{row.label}
@@ -99,27 +107,44 @@ export function TrafficDetails({
 									) : row.unidentified ? (
 										t`Unidentified traffic`
 									) : (
-										row.label
+										<div className="truncate" title={row.label}>
+											{row.label}
+										</div>
 									)}
 									{row.serviceLabel && (
-										<div className="text-xs text-muted-foreground">
+										<div
+											className="truncate text-xs text-muted-foreground"
+											title={`${row.serviceLabel} · ${row.category}`}
+										>
 											{row.serviceLabel} · {row.category}
 										</div>
 									)}
+									<div className="text-xs text-muted-foreground sm:hidden">
+										{sources ? (row.countryCode ?? t`Unknown`) : percent(row.sharePct)} · {t`Connections`}{" "}
+										{number(row.connections)}
+									</div>
 									{!!row.missingByteRows && (
 										<div className="text-xs text-muted-foreground">
 											<Trans>Some byte counts unavailable</Trans>
 										</div>
 									)}
 								</TableCell>
-								<TableCell className="text-end tabular-nums">
-									{number(sources ? row.uploadBytes : row.txBytes)}
+								<TableCell
+									className="whitespace-nowrap px-2 text-end tabular-nums sm:px-4"
+									title={number(sources ? row.uploadBytes : row.txBytes)}
+								>
+									{bytes(sources ? row.uploadBytes : row.txBytes)}
 								</TableCell>
-								<TableCell className="text-end tabular-nums">
-									{number(sources ? row.downloadBytes : row.rxBytes)}
+								<TableCell
+									className="whitespace-nowrap px-2 text-end tabular-nums sm:px-4"
+									title={number(sources ? row.downloadBytes : row.rxBytes)}
+								>
+									{bytes(sources ? row.downloadBytes : row.rxBytes)}
 								</TableCell>
-								<TableCell className="text-end tabular-nums">{number(row.connections)}</TableCell>
-								<TableCell>{sources ? (row.countryCode ?? "—") : percent(row.sharePct)}</TableCell>
+								<TableCell className="hidden text-end tabular-nums sm:table-cell">{number(row.connections)}</TableCell>
+								<TableCell className="hidden text-end sm:table-cell">
+									{sources ? (row.countryCode ?? "—") : percent(row.sharePct)}
+								</TableCell>
 							</TableRow>
 						))}
 						{!result?.rows.length && (
@@ -144,9 +169,8 @@ export function TrafficDetails({
 			</div>
 			{result && !!result.rows.length && (
 				<p className="mt-2 text-sm text-muted-foreground">
-					<Trans>Range totals</Trans> · {t`Upload (bytes)`}:{" "}
-					{number(sources ? result.totals.uploadBytes : result.totals.txBytes)} · {t`Download (bytes)`}:{" "}
-					{number(sources ? result.totals.downloadBytes : result.totals.rxBytes)}
+					<Trans>Range totals</Trans> · {t`Sent`}: {bytes(sources ? result.totals.uploadBytes : result.totals.txBytes)}{" "}
+					· {t`Received`}: {bytes(sources ? result.totals.downloadBytes : result.totals.rxBytes)}
 				</p>
 			)}
 			{(page > 1 || result?.hasMore) && (

@@ -12,6 +12,15 @@ export type Observation = {
 	details: Record<string, unknown>
 }
 
+export type Device = {
+	key: string
+	systemId?: string
+	label?: string
+	status: string
+	stale: boolean
+	observedAt?: string
+}
+
 export type List = { items: Observation[]; page: number; hasMore: boolean }
 
 export const personalApi = (module: Module) => `/api/personal/v1/${module}`

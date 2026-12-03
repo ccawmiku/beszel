@@ -203,6 +203,10 @@ msgstr "添加 系统"
 msgid "Add URL"
 msgstr "添加 URL"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Address"
+msgstr "地址"
+
 #: src/components/routes/settings/general.tsx
 msgid "Adjust display options for charts."
 msgstr "调整图表的显示选项。"
@@ -217,6 +221,10 @@ msgstr "调整主布局宽度"
 msgid "Admin"
 msgstr "管理员"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Affected versions"
+msgstr "受影响版本"
+
 #: src/components/systemd-table/systemd-table.tsx
 msgid "After"
 msgstr "之后"
@@ -229,6 +237,7 @@ msgstr "设置环境变量后，重新启动您的 Beszel hub 以使更改生效
 msgid "Agent"
 msgstr "客户端"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Agent checks"
 msgstr "远程探测"
@@ -239,6 +248,7 @@ msgstr "远程探测"
 msgid "Alert History"
 msgstr "警报历史"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Alert status"
 msgstr "告警状态"
@@ -248,6 +258,10 @@ msgstr "告警状态"
 #: src/components/system-actions-button.tsx
 msgid "Alerts"
 msgstr "警报"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Alerts complete"
+msgstr "告警数据完整"
 
 #: src/components/personal/monitoring-page.tsx
 msgid "All"
@@ -263,13 +277,16 @@ msgstr "所有容器"
 
 #: src/components/alerts/alerts-sheet.tsx
 #: src/components/command-palette.tsx
-#: src/components/personal/monitoring-page.tsx
 #: src/components/routes/home.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "All Systems"
 msgstr "所有客户端"
+
+#: src/components/personal/diagnostics.tsx
+msgid "ALPN"
+msgstr "ALPN"
 
 #: src/components/system-actions-button.tsx
 msgid "Are you sure you want to delete {name}?"
@@ -279,6 +296,10 @@ msgstr "您确定要删除 {name} 吗？"
 #: src/components/routes/settings/alerts-history-data-table.tsx
 msgid "Are you sure?"
 msgstr "您确定吗？"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Attempts"
+msgstr "尝试次数"
 
 #: src/components/copy-to-clipboard.tsx
 msgid "Automatic copy requires a secure context."
@@ -349,6 +370,10 @@ msgstr "平均、最小和最大响应时间"
 msgid "Avg 1h"
 msgstr "1 小时平均"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Backup targets"
+msgstr "备用目标"
+
 #: src/components/command-palette.tsx
 #: src/components/navbar.tsx
 msgid "Backups"
@@ -410,6 +435,14 @@ msgstr "比特 (Kbps, Mbps, Gbps)"
 msgid "Boot state"
 msgstr "启动状态"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Breaking changes"
+msgstr "破坏性变更"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Bucket duration"
+msgstr "采样窗口"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Bulk Add"
@@ -465,6 +498,10 @@ msgstr "分类"
 msgid "Caution - potential data loss"
 msgstr "注意 - 潜在数据已经丢失"
 
+#: src/components/personal/diagnostics.tsx
+msgid "CDN fingerprint"
+msgstr "CDN 指纹"
+
 #: src/components/routes/settings/general.tsx
 msgid "Celsius (°C)"
 msgstr "摄氏度 (°C)"
@@ -473,6 +510,10 @@ msgstr "摄氏度 (°C)"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Certificate"
 msgstr "证书"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Certificate days remaining"
+msgstr "证书剩余天数"
 
 #: src/lib/alerts.ts
 msgid "Certificate Expiration"
@@ -485,6 +526,10 @@ msgstr "证书已过期 {expires}"
 #: src/components/network-monitors-table/network-monitors-table.tsx
 msgid "Certificate expires {expires}"
 msgstr "证书将于 {expires} 过期"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Certificate valid"
+msgstr "证书有效"
 
 #. Version change
 #: src/components/routes/system/package-updates-table.tsx
@@ -543,6 +588,7 @@ msgstr "校验和错误"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/routes/system/package-updates-table.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -575,6 +621,7 @@ msgstr "点击设备查看更多信息。"
 msgid "Click on a pool to view vdev and dataset details."
 msgstr "点击存储池以查看 vdev 和数据集详情。"
 
+#: src/components/personal/device-list.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "Click on a system to view more information."
 msgstr "点击系统查看更多信息。"
@@ -632,8 +679,13 @@ msgid "Connection is down"
 msgstr "连接已断开"
 
 #: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
 msgid "Connections"
 msgstr "连接数"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Consecutive failures"
+msgstr "连续失败次数"
 
 #: src/lib/alerts.ts
 msgid "Container"
@@ -642,6 +694,10 @@ msgstr "容器"
 #: src/lib/alerts.ts
 msgid "Container Health"
 msgstr "容器健康"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Container status"
+msgstr "容器状态"
 
 #: src/components/personal/monitoring-page.tsx
 #: src/components/routes/system.tsx
@@ -727,7 +783,6 @@ msgctxt "Core system metrics"
 msgid "Core"
 msgstr "核心"
 
-#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
 msgid "Country"
@@ -783,13 +838,17 @@ msgstr "创建账户"
 msgid "Created"
 msgstr "创建时间"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Critical"
 msgstr "严重异常"
 
 #: src/components/routes/settings/general.tsx
 msgid "Critical (%)"
 msgstr "临界 (%)"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Critical threshold"
+msgstr "严重告警阈值"
 
 #: src/components/routes/system/disk-io-sheet.tsx
 msgid "Cumulative data read since boot"
@@ -827,6 +886,7 @@ msgstr "当前"
 msgid "Current state"
 msgstr "当前状态"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Current version"
 msgstr "当前版本"
@@ -841,7 +901,7 @@ msgstr "循环次数"
 msgid "Daily"
 msgstr "每日"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Data expired"
 msgstr "数据过期"
 
@@ -866,10 +926,20 @@ msgstr "删除"
 msgid "Delete fingerprint"
 msgstr "删除指纹"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Delivery"
+msgstr "通知投递"
+
 #: src/components/personal/monitoring-page.tsx
 msgid "Dependabot"
 msgstr "Dependabot"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Dependabot pull request"
+msgstr "Dependabot 拉取请求"
+
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Description"
 msgstr "描述"
@@ -878,9 +948,18 @@ msgstr "描述"
 msgid "Detail"
 msgstr "详情"
 
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/diagnostics.tsx
+msgid "Details"
+msgstr "详情"
+
 #: src/components/routes/system/smart-table.tsx
 msgid "Device"
 msgstr "设备"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Device details"
+msgstr "设备详情"
 
 #. Context: Battery state
 #: src/lib/i18n.ts
@@ -914,6 +993,14 @@ msgstr "忽略"
 msgctxt "Layout display options"
 msgid "Display"
 msgstr "显示"
+
+#: src/components/personal/diagnostics.tsx
+msgid "DNS addresses"
+msgstr "DNS 解析地址"
+
+#: src/components/personal/diagnostics.tsx
+msgid "DNS lookup"
+msgstr "DNS 解析"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "DNS Server"
@@ -956,13 +1043,10 @@ msgstr "离线 ({downSystemsLength})"
 msgid "Download"
 msgstr "下载"
 
-#: src/components/personal/monitoring-page.tsx
-#: src/components/personal/monitoring-page.tsx
-#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
-msgid "Download (bytes)"
-msgstr "下载（字节）"
+#~ msgid "Download (bytes)"
+#~ msgstr "下载（字节）"
 
 #: src/components/alerts-history-columns.tsx
 msgid "Duration"
@@ -998,9 +1082,17 @@ msgstr "电子邮件通知"
 msgid "Empty"
 msgstr "空电"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Enabled"
+msgstr "已启用"
+
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "End Time"
+msgstr "结束时间"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Ended"
 msgstr "结束时间"
 
 #: src/components/routes/settings/heartbeat.tsx
@@ -1039,6 +1131,7 @@ msgstr "暂时"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/settings/config-yaml.tsx
 #: src/components/routes/settings/heartbeat.tsx
@@ -1051,6 +1144,18 @@ msgstr "暂时"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Error"
 msgstr "错误"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Event"
+msgstr "事件"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Example available version"
+msgstr "可用版本示例"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Example installed version"
+msgstr "已安装版本示例"
 
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Example:"
@@ -1129,6 +1234,7 @@ msgstr "配置加载失败。"
 msgid "Failed to load logs."
 msgstr "加载日志失败。"
 
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
@@ -1180,6 +1286,7 @@ msgstr "风扇"
 
 #: src/components/containers-table/containers-table.tsx
 #: src/components/network-monitors-table/network-monitors-table.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/alerts-history-data-table.tsx
 #: src/components/routes/system/chart-card.tsx
@@ -1199,6 +1306,10 @@ msgstr "指纹"
 #: src/components/routes/system/smart-table.tsx
 msgid "Firmware"
 msgstr "固件"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Flow limit drops"
+msgstr "流数超限丢弃"
 
 #: src/components/alerts/alerts-sheet.tsx
 msgid "For <0>{min}</0> {min, plural, one {minute} other {minutes}}"
@@ -1237,9 +1348,18 @@ msgstr "全屏"
 msgid "General"
 msgstr "常规"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Git revision"
+msgstr "Git 提交"
+
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Global"
 msgstr "全局"
+
+#: src/components/personal/device-list.tsx
+#: src/components/personal/monitoring-page.tsx
+msgid "Global records"
+msgstr "全局记录"
 
 #: src/components/routes/system.tsx
 msgid "GPU"
@@ -1263,9 +1383,14 @@ msgid "Grid"
 msgstr "网格"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 msgid "Health"
 msgstr "健康"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Health reasons"
+msgstr "状态原因"
 
 #: src/components/routes/settings/layout.tsx
 msgid "Heartbeat"
@@ -1278,6 +1403,10 @@ msgstr "心跳监控"
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Heartbeat sent successfully"
 msgstr "心跳发送成功"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Heartbeat timeout"
+msgstr "心跳超时"
 
 #: src/components/logs-display.tsx
 msgid "Hide timestamps"
@@ -1310,6 +1439,15 @@ msgstr "HTTP 方法"
 msgid "HTTP method: POST, GET, or HEAD (default: POST)"
 msgstr "HTTP 方法：POST、GET 或 HEAD (默认：POST)"
 
+#: src/components/personal/diagnostics.tsx
+msgid "HTTP response"
+msgstr "HTTP 响应"
+
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/diagnostics.tsx
+msgid "HTTP status"
+msgstr "HTTP 状态码"
+
 #: src/components/routes/system/disk-io-sheet.tsx
 msgctxt "Disk I/O average operation time (iostat await)"
 msgid "I/O Await"
@@ -1338,10 +1476,26 @@ msgstr "如果您丢失了管理员账户的密码，可以使用以下命令重
 msgid "Ignore TLS certificate errors"
 msgstr "忽略 TLS 证书错误"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Image"
+msgstr "镜像"
+
 #: src/components/containers-table/containers-table-columns.tsx
 msgctxt "Docker image"
 msgid "Image"
 msgstr "镜像"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Image digest"
+msgstr "镜像摘要"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Image ID"
+msgstr "镜像 ID"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Image source"
+msgstr "镜像来源"
 
 #: src/components/containers-table/containers-table-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
@@ -1349,10 +1503,27 @@ msgctxt "Docker image"
 msgid "Image update available"
 msgstr "有可用的镜像更新"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Image version"
+msgstr "镜像版本"
+
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Inactive"
 msgstr "非活跃"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Incident ended"
+msgstr "故障结束"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Incident history"
+msgstr ""
+
+#: src/components/personal/diagnostics.tsx
+msgid "Incident started"
+msgstr "故障开始"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Incidents"
@@ -1372,23 +1543,41 @@ msgstr "间隔 (秒)"
 msgid "Invalid email address."
 msgstr "无效的电子邮件地址。"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Key exchange group"
+msgstr "密钥交换群组"
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "语言"
 
+#: src/components/personal/device-list.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Last checked"
 msgstr "最近检查"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Last flush"
+msgstr "最近写入"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Last seen"
+msgstr "最近心跳"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/uptime-config.tsx
 msgid "Last synchronization"
 msgstr "最近同步"
 
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Latency (ms)"
 msgstr "延迟（毫秒）"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Latest version"
 msgstr "最新版本"
@@ -1435,6 +1624,7 @@ msgstr "负载"
 msgid "Load state"
 msgstr "加载状态"
 
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 msgid "Loading"
@@ -1445,6 +1635,11 @@ msgstr "加载中"
 msgid "Loading..."
 msgstr "加载中..."
 
+#: src/components/personal/diagnostics.tsx
+msgid "Local services"
+msgstr "本机服务"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Location"
 msgstr "地区"
@@ -1489,7 +1684,7 @@ msgstr "1 小时丢包"
 msgid "Main PID"
 msgstr "主进程 ID"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Maintenance"
 msgstr "维护中"
 
@@ -1580,6 +1775,7 @@ msgstr "已创建监控"
 msgid "Mountpoint"
 msgstr "挂载点"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Muted"
 msgstr "已静音"
@@ -1587,6 +1783,8 @@ msgstr "已静音"
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
@@ -1622,6 +1820,10 @@ msgstr "网络监控丢包"
 msgid "Network Monitors"
 msgstr "网络监控"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Network timings"
+msgstr "网络耗时"
+
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Network traffic of containers"
 msgstr "容器网络流量"
@@ -1638,11 +1840,16 @@ msgstr "公共接口的网络流量"
 msgid "Network unit"
 msgstr "网络单位"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Newer image reported"
+msgstr "发现较新镜像"
+
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 msgid "Next page"
 msgstr "下一页"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1658,6 +1865,7 @@ msgstr "此存储池没有可用的详细数据。"
 msgid "No logs found."
 msgstr "未找到日志。"
 
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
@@ -1685,6 +1893,7 @@ msgid "No S.M.A.R.T. attributes available for this device."
 msgstr "此设备没有可用的 S.M.A.R.T. 属性。"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/systems-table/systems-table.tsx
 #: src/components/systems-table/systems-table.tsx
 msgid "No systems found."
@@ -1698,13 +1907,17 @@ msgstr "未找到目标。"
 msgid "None"
 msgstr "无"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Normal"
 msgstr "正常"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Not collected"
 msgstr "未采集"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Notification interval"
+msgstr "通知间隔"
 
 #: src/components/command-palette.tsx
 #: src/components/routes/settings/layout.tsx
@@ -1716,11 +1929,23 @@ msgstr "通知"
 msgid "Notifications may include recent container log excerpts."
 msgstr "通知可能包含近期的容器日志片段。"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Number"
+msgstr "编号"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Number of changes"
+msgstr "状态变化次数"
+
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
 msgstr "支持 OAuth 2/OIDC"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/diagnostics.tsx
+msgid "OCSP stapled"
+msgstr "OCSP 装订"
+
+#: src/components/personal/status.tsx
 msgid "Offline"
 msgstr "离线"
 
@@ -1784,10 +2009,16 @@ msgid "Overwrite existing alerts"
 msgstr "覆盖现有警报"
 
 #. Software package
+#: src/components/personal/diagnostics.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package"
 msgstr "软件包"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Package count"
+msgstr "软件包数量"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Package coverage"
 msgstr "软件包采集状态"
@@ -1796,10 +2027,15 @@ msgstr "软件包采集状态"
 msgid "Package groups"
 msgstr "软件包分组"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Package manager"
+msgstr "包管理器"
+
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Package Updates"
 msgstr "软件包更新"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Packages"
 msgstr "软件包"
@@ -1861,12 +2097,16 @@ msgstr "过去"
 msgid "Patch"
 msgstr "补丁"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Patched version"
+msgstr "已修复版本"
+
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/system-actions-button.tsx
 msgid "Pause"
 msgstr "暂停"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Paused"
 msgstr "已暂停"
@@ -1878,6 +2118,10 @@ msgstr "已暂停 ({pausedSystemsLength})"
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Payload format"
 msgstr "有效载荷 (Payload) 格式"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Pending buffer drops"
+msgstr "缓冲区超限丢弃"
 
 #: src/components/routes/system/cpu-sheet.tsx
 #: src/components/routes/system/cpu-sheet.tsx
@@ -1954,6 +2198,10 @@ msgstr "存储池使用率"
 msgid "Port"
 msgstr "端口"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Port 443 listening"
+msgstr "443 端口监听"
+
 #: src/components/containers-table/containers-table-columns.tsx
 msgctxt "Container ports"
 msgid "Ports"
@@ -1978,9 +2226,17 @@ msgstr "首选语言"
 msgid "Previous page"
 msgstr "上一页"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/diagnostics.tsx
+msgid "Primary target"
+msgstr "主目标"
+
+#: src/components/personal/diagnostics.tsx
 msgid "Probe"
 msgstr "探针"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Probe heartbeat"
+msgstr "探针心跳"
 
 #: src/components/personal/monitoring-page.tsx
 msgid "Probes"
@@ -1996,6 +2252,7 @@ msgstr "进程启动"
 msgid "Protocol"
 msgstr "协议"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Public checks"
 msgstr "公网探测"
@@ -2057,13 +2314,25 @@ msgstr "读取"
 msgid "Read errors"
 msgstr "读取错误"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Received"
 msgstr "接收"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Redirect host"
+msgstr "重定向主机"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Redirect scheme"
+msgstr "重定向协议"
+
 #: src/components/containers-table/containers-table.tsx
 #: src/components/logs-display.tsx
 #: src/components/logs-display.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/routes/system/smart-table.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -2074,6 +2343,18 @@ msgstr "刷新"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Relationships"
 msgstr "关系"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Release date"
+msgstr "发布日期"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Release notes"
+msgstr "发布说明"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Repository digests"
+msgstr "仓库摘要"
 
 #: src/components/login/login.tsx
 msgid "Request a one-time password"
@@ -2112,6 +2393,11 @@ msgstr "响应"
 msgid "Response time monitoring from agents."
 msgstr "来自客户端的响应时间监控。"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Restart recommended"
+msgstr "建议重启"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Restarts"
 msgstr "重启次数"
@@ -2121,12 +2407,17 @@ msgstr "重启次数"
 msgid "Resume"
 msgstr "恢复"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Retry time"
+msgstr "重试时间"
+
 #: src/components/token-value.tsx
 #: src/components/token-value.tsx
 msgid "Reveal token"
 msgstr "显示令牌"
 
 #. Package version
+#: src/components/personal/diagnostics.tsx
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Revision"
 msgstr "修订"
@@ -2200,7 +2491,12 @@ msgstr "安排静默时间，在此期间不会发送通知，例如在维护期
 msgid "Schedule quiet hours where notifications will not be sent."
 msgstr "安排静默时间，在此期间不会发送通知。"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Schema version"
+msgstr "结构版本"
+
 #: src/components/navbar.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Search"
 msgstr "搜索"
@@ -2227,9 +2523,18 @@ msgstr "Ping 之间的秒数 (默认：60)"
 msgid "Security"
 msgstr "安全"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Security alert"
+msgstr "安全告警"
+
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Security risk"
 msgstr "安全风险"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Security updates"
+msgstr "安全更新"
 
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Security: {securityCount}"
@@ -2284,6 +2589,9 @@ msgstr "定期向外部监控服务发送外发探测请求，这样您便可以
 msgid "Send test heartbeat"
 msgstr "发送测试 心跳"
 
+#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/traffic-details.tsx
+#: src/components/personal/traffic-details.tsx
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
 msgstr "发送"
@@ -2322,6 +2630,10 @@ msgstr "设置"
 msgid "Settings saved"
 msgstr "设置已保存"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Severity"
+msgstr "严重程度"
+
 #: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
 msgid "Share"
@@ -2344,6 +2656,10 @@ msgstr "已连接 Wi-Fi 接口的信号强度"
 msgid "SMTP settings"
 msgstr "SMTP 设置"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Socket drops"
+msgstr "套接字丢包"
+
 #: src/components/personal/modules.ts
 msgid "Software Updates"
 msgstr "软件更新"
@@ -2357,6 +2673,14 @@ msgstr "部分字节计数缺失"
 msgid "Sort By"
 msgstr "排序依据"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Source"
+msgstr "来源"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Source limit drops"
+msgstr "来源数超限丢弃"
+
 #: src/components/personal/monitoring-page.tsx
 msgid "Sources"
 msgstr "来源"
@@ -2364,6 +2688,10 @@ msgstr "来源"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 msgid "Start Time"
+msgstr "开始时间"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Started"
 msgstr "开始时间"
 
 #. Context: alert state (active or resolved)
@@ -2387,6 +2715,7 @@ msgstr "状态"
 msgid "Sub State"
 msgstr "子状态"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Subdomains"
 msgstr "子域名"
@@ -2409,7 +2738,7 @@ msgstr "切换主题"
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/device-list.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2453,9 +2782,14 @@ msgctxt "Tabs system layout option"
 msgid "Tabs"
 msgstr "标签页"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Tag"
+msgstr "标签"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 #: src/components/network-monitors-table/network-monitors-columns.tsx
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Target"
 msgstr "目标"
@@ -2468,6 +2802,10 @@ msgstr "目标[,协议[,端口[,间隔[,服务器]]]]"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Tasks"
 msgstr "任务数"
+
+#: src/components/personal/diagnostics.tsx
+msgid "TCP connection"
+msgstr "TCP 连接"
 
 #. Temperature label in systems table
 #: src/components/routes/system/smart-table.tsx
@@ -2525,6 +2863,10 @@ msgstr "所选配置将以新的版本号发布。"
 msgid "This will permanently delete all selected records from the database."
 msgstr "这将永久删除数据库中所有选定的记录。"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Thresholds"
+msgstr "阈值"
+
 #: src/components/routes/system/charts/disk-charts.tsx
 msgid "Throughput of {extraFsName}"
 msgstr "{extraFsName}的吞吐量"
@@ -2541,9 +2883,29 @@ msgstr "时间格式"
 msgid "Time range"
 msgstr "时间范围"
 
+#: src/components/personal/diagnostics.tsx
+msgid "TLS and HTTP"
+msgstr "TLS 与 HTTP"
+
+#: src/components/personal/diagnostics.tsx
+msgid "TLS handshake"
+msgstr "TLS 握手"
+
 #: src/components/personal/modules.ts
 msgid "TLS Monitoring"
 msgstr "TLS 监控"
+
+#: src/components/personal/diagnostics.tsx
+msgid "TLS record size"
+msgstr "TLS 记录大小"
+
+#: src/components/personal/diagnostics.tsx
+msgid "TLS record size limit"
+msgstr "TLS 记录大小限制"
+
+#: src/components/personal/diagnostics.tsx
+msgid "TLS version"
+msgstr "TLS 版本"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2614,6 +2976,10 @@ msgstr "总计: {0}"
 #: src/components/personal/modules.ts
 msgid "Traffic Audit"
 msgstr "流量审计"
+
+#: src/components/personal/monitoring-page.tsx
+msgid "Traffic history"
+msgstr "流量历史"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Triggered by"
@@ -2691,6 +3057,8 @@ msgstr "当状态在上线与掉线之间切换时触发"
 msgid "Triggers when usage of any disk exceeds a threshold"
 msgstr "当任何磁盘的使用率超过阈值时触发"
 
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/quiet-hours.tsx
@@ -2728,6 +3096,8 @@ msgstr "通用令牌"
 
 #. Context: Battery state
 #: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
+#: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/routes/system/storage-pools-table.tsx
 #: src/components/systems-table/systems-table-columns.tsx
@@ -2759,6 +3129,7 @@ msgstr "已是最新"
 msgid "Update"
 msgstr "更新"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Update type"
 msgstr "更新类型"
@@ -2776,6 +3147,7 @@ msgstr "更新于"
 msgid "Updated every 10 minutes."
 msgstr "每 10 分钟更新一次。"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/routes/system.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Updates"
@@ -2785,19 +3157,21 @@ msgstr "更新"
 msgid "Upload"
 msgstr "上传"
 
-#: src/components/personal/monitoring-page.tsx
-#: src/components/personal/monitoring-page.tsx
-#: src/components/personal/monitoring-page.tsx
 #: src/components/personal/traffic-details.tsx
 #: src/components/personal/traffic-details.tsx
-msgid "Upload (bytes)"
-msgstr "上传（字节）"
+#~ msgid "Upload (bytes)"
+#~ msgstr "上传（字节）"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Upstream repository"
+msgstr "上游仓库"
 
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systems-table/systems-table-columns.tsx
 msgid "Uptime"
 msgstr "运行时间"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 msgid "Uptime (90 days, %)"
 msgstr "90 天可用率（%）"
@@ -2809,6 +3183,11 @@ msgstr "可用性监控配置"
 #: src/components/personal/modules.ts
 msgid "Uptime Monitoring"
 msgstr "可用性监控"
+
+#: src/components/personal/diagnostics.tsx
+#: src/components/personal/diagnostics.tsx
+msgid "URL"
+msgstr "网址"
 
 #: src/components/routes/system/charts/disk-charts.tsx
 #: src/components/routes/system/charts/disk-charts.tsx
@@ -2896,13 +3275,17 @@ msgstr "想帮助我们改进翻译吗？查看<0>Crowdin</0>以获取更多详�
 msgid "Wants"
 msgstr "希望"
 
-#: src/components/personal/monitoring-page.tsx
+#: src/components/personal/status.tsx
 msgid "Warning"
 msgstr "警告"
 
 #: src/components/routes/settings/general.tsx
 msgid "Warning (%)"
 msgstr "警告 (%)"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Warning threshold"
+msgstr "警告阈值"
 
 #: src/components/routes/settings/general.tsx
 msgid "Warning thresholds"
@@ -2949,6 +3332,14 @@ msgstr "写入"
 msgid "Write errors"
 msgstr "写入错误"
 
+#: src/components/personal/diagnostics.tsx
+msgid "Xray service"
+msgstr "Xray 服务"
+
+#: src/components/personal/diagnostics.tsx
+msgid "Xray version"
+msgstr "Xray 版本"
+
 #: src/components/routes/settings/layout.tsx
 msgid "YAML Config"
 msgstr "YAML 配置"
@@ -2957,6 +3348,7 @@ msgstr "YAML 配置"
 msgid "YAML Configuration"
 msgstr "YAML 配置"
 
+#: src/components/personal/diagnostics.tsx
 #: src/components/personal/monitoring-page.tsx
 #: src/components/systemd-table/systemd-table.tsx
 #: src/components/systemd-table/systemd-table.tsx
